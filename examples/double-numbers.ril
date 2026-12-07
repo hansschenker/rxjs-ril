@@ -1,0 +1,5 @@
+workflow DoubleNumbers {
+    source array numbers;
+    project each multiply 2;
+    retain first 5;
+}

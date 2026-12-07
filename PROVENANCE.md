@@ -1,0 +1,16 @@
+# Versioned foundations
+
+The initial design builds on the following repositories and snapshots, rather than reimplementing them. RxJS target version: 7.8.2.
+
+| Project | Pinned revision | Role |
+| --- | --- | --- |
+| [rxjs-bdd](https://github.com/hansschenker/rxjs-bdd/tree/2ff68e4b9c9c7266fd5e8a55cdb1f4939f43b42a) | 2ff68e4 | BDD and formal-language experience |
+| [rxjs-vocabulary](https://github.com/hansschenker/rxjs-vocabulary/tree/b3bf982dd375bf14e684d2f0c6307a3de7bcb695) | b3bf982 | Canonical four vocabularies |
+| [rxjs-semantic-grammar](https://github.com/hansschenker/rxjs-semantic-grammar/tree/2b1787721373cf61a11d38eb7b23d2d4b38f0f2a) | 2b17877 | Semantic fact inference |
+| [rxjs-rim](https://github.com/hansschenker/rxjs-rim/tree/c510892e113dabd3c521b573a69e9e39d7e45dd8) | c510892 | Intention model, reference cases and Explorer |
+| [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology/tree/39930c3eaf4335890c5404d6af717c7f13671049) | 39930c3 | Connected knowledge and candidate rules |
+| [rxjs-topology-policy](https://github.com/hansschenker/rxjs-topology-policy/tree/ee19e524babefb0451f79b04ab3c65cea3c84c42) | ee19e52 | Typed recipe grammar and composition algebra |
+| [rxjs-formal-way](https://github.com/hansschenker/rxjs-formal-way/tree/9034dadb805bf0a6e45801e05f2d83cf7290eca3) | 9034dad | Formal behavior, ownership and verification |
+| [rxjs-agent](https://github.com/hansschenker/rxjs-agent/tree/06e27df49e2c6c7dbfb887f2956c516eb2151e2b) | 06e27df | Integrated research roadmap |
+
+The branch-head revisions were retrieved on 7 December 2026. Formal Way's documented acceptance counts refer to its earlier recorded checkpoints, not fresh execution in RIL. These references are architectural provenance; they are not installed dependencies.

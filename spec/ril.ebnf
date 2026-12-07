@@ -1,0 +1,38 @@
+(* RIL 0.1 — proposed linear numeric-array profile.
+   Concatenation uses commas. Braces denote repetition.
+   Whitespace between tokens is ignored.
+   Reserved words cannot be identifiers; apply maximal token recognition.
+   Integer bounds and binding/type checks are semantic constraints.
+   See LANGUAGE.md for the complete lexical conventions. *)
+
+Workflow       = "workflow", Identifier, "{",
+                   Production,
+                   { Transformation },
+                 "}" ;
+
+Production     = "source", "array", Identifier, ";" ;
+
+Transformation = Projection | Selection ;
+
+Projection     = "project", "each", "multiply",
+                 SignedInteger, ";" ;
+
+Selection      = "retain", "first", UnsignedInteger, ";" ;
+
+Identifier     = IdentifierStart, { IdentifierPart } ;
+
+IdentifierStart = Letter | "_" ;
+IdentifierPart  = IdentifierStart | Digit ;
+
+SignedInteger   = UnsignedInteger | "-", NonzeroDigit, { Digit } ;
+UnsignedInteger = "0" | NonzeroDigit, { Digit } ;
+
+Digit           = "0" | NonzeroDigit ;
+NonzeroDigit    = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+
+Letter = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J"
+       | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T"
+       | "U" | "V" | "W" | "X" | "Y" | "Z"
+       | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j"
+       | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t"
+       | "u" | "v" | "w" | "x" | "y" | "z" ;
