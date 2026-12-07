@@ -1,45 +1,45 @@
 # First reference expression — DoubleNumbers
 
-## Business BDD
+## Embedded RIL (proposed API)
 
-```gherkin
-Scenario: DoubleNumbers
-  Given an array of numbers named numbers but no Observable
-  When a consumer connects to the requested numeric sequence
-  Then produce the array elements in their original order
-  And emit twice the value of every accepted element
-  And emit at most the first five results
-  And complete at the fifth result or earlier on source exhaustion
+```ts
+const numbers = [1, 2, 3, 4, 5, 6, 7];
+const double = (n: number) => n * 2;
+
+const intention = workflow(
+  "DoubleNumbers",
+  source.array("numbers", numbers),
+  value.project("double", double),
+  lifetime.take(5)
+);
+
+const numbers$ = realize(intention);
 ```
 
-Source adaptation, projection and lifetime are distinct intentions. The example is a curated normalization, not output from an implemented automatic translator.
-
-## RIL
-
-See [double-numbers.ril](double-numbers.ril).
+These are proposed constructor signatures, not runnable code from an installed RIL API. The explicit names identify bindings. Construction yields a model; realization yields a description. Subscription is separate.
 
 ## Derived intention core (proposed)
 
 ```text
 source       0 → 1 | source.adapt | binding=numbers
-projection   1 → 1 | VAL.Project  | fn=multiply(2)
+projection   1 → 1 | VAL.Project  | fn=double
 prefix       1 → 1 | LIF.Take     | n=5, head
 ```
 
-Dependencies: source → projection → prefix. Overall description topology: 0 → 1. The model must preserve original BDD evidence separately; the current RIM v0.1 schema cannot express this general record.
+Dependencies: source → projection → prefix. Overall description topology: 0 → 1. The existing concurrency-specific RIM schema must be generalized or adapted at RIL-03.
 
-## Candidate realization
+## Candidate native realization
 
 ```ts
 import { from, map, take } from 'rxjs';
 
 const numbers$ = from(numbers).pipe(
-  map(n => n * 2),
+  map(double),
   take(5)
 );
 ```
 
-This is illustrative hand-written code. RIL has not generated or executed it. The array binding is supplied by the application. No new scheduler, sharing or consumer is introduced.
+This hand-written reference has not been generated or executed by RIL. No additional scheduler, sharing or consumer is introduced.
 
 ## Independent acceptance obligations
 
@@ -49,20 +49,19 @@ This is illustrative hand-written code. RIL has not generated or executed it. Th
 | Short array | [3,4] | [6,8] | Complete on exhaustion |
 | Empty array | [] | [] | Complete without next |
 | Signed values | [-2,0,3] | [-4,0,6] | Complete on exhaustion |
-| No connection | [1,2,3] | No observed notifications | No source execution until subscribed |
-| Independent connections | [1,2,3,4,5,6] | [2,4,6,8,10] per unchanged input | Independent subscriptions; no implicit sharing |
+| No connection | [1,2,3] | No notifications | No source iteration or projection |
+| Independent connections | [1,2,3,4,5,6] | [2,4,6,8,10] per unchanged input | Independent subscriptions |
 
-A separately instrumented upstream stream or array-access observation should establish early release after the prefix; matching output arrays alone do not prove cancellation. Exercise source errors, projection failures and early downstream cancellation using an appropriate instrumented source/model in the verification stage. The chosen numeric projection and ordinary array do not expose all those behaviors by themselves.
+Use an instrumented source or array-access observation to establish early release. Matching output arrays alone does not prove cancellation. Exercise errors, cancellation, projection failures and take(0) in the verification stage. All obligations are **not run** at this checkpoint.
 
-All obligations are **not run** at this checkpoint. These tests are design evidence, not runtime results.
+## Zero-count reference
 
-## Alternative expressions to review
-
-```text
-workflow EmptyPrefix {
-    source array numbers;
-    retain first 0;
-}
+```ts
+const emptyPrefix = workflow(
+  "EmptyPrefix",
+  source.array("numbers", numbers),
+  lifetime.take(0)
+);
 ```
 
-This should complete upon connection without subscribing upstream, consistent with Formal Way's take(0) model. The grammar permits it; the positive-count-only RSG rule must be reconciled before the integration claims coverage.
+On connection the realized description must complete without subscribing upstream, consistent with Formal Way.

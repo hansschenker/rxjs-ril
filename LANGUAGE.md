@@ -1,70 +1,60 @@
-# RIL 0.1 — Proposed syntax and semantic contract
+# RIL 0.2 — Typed Reactive Construction Language
 
-## Language design
+RIL is embedded in TypeScript. Ordinary expressions, domain-specific types and functional constructors describe the Reactive Computation Model. It has no independent concrete syntax.
 
-RIL is a small declarative DSL. It expresses reactive constructions rather than operator names. EBNF defines its concrete syntax; it is not the language itself.
+## First expression (proposed API)
 
-```text
-workflow DoubleNumbers {
-    source array numbers;
-    project each multiply 2;
-    retain first 5;
-}
+```ts
+const numbers = [1, 2, 3, 4, 5, 6, 7];
+const double = (n: number) => n * 2;
+
+const intention = workflow(
+  "DoubleNumbers",
+  source.array("numbers", numbers),
+  value.project("double", double),
+  lifetime.take(5)
+);
+
+const numbers$ = realize(intention);
 ```
 
-The [EBNF](spec/ril.ebnf) defines one named workflow, exactly one array source, zero or more projections or prefix selections, and mandatory statement delimiters. The workflow yields an Observable description; a terminal consumer is intentionally absent from this first slice.
+The array and projection are named runtime bindings. Construction yields an inspectable model rather than an already-connected stream. Exact signatures will be established in RIL-01 and RIL-02.
 
-### Lexical conventions
+## Vocabulary and grammar
 
-- Keywords are case-sensitive and reserved. Identifiers are ASCII letters or underscore followed by letters, digits or underscores, and must not be RIL keywords.
-- Whitespace (space, tab, CR, LF) is ignored between tokens but is not part of identifiers or numeric literals. Adjacent word tokens must be lexically distinguishable (e.g. `sourcearray` is an identifier, not two keywords). No comments are defined in this version.
-- Numeric literals are decimal integers, with an optional leading minus for multiplication factors. No decimal fraction, exponent, plus sign or leading-zero spelling is accepted. The only zero spelling is `0` (not `-0`).
-- Counts are nonnegative integers; multiplication factors are signed integers. Both must fit the JavaScript safe-integer range. Zero count is allowed because take(0) has a well-defined initial completion behavior. The current RSG reference rule uses positive counts, so zero requires explicit reconciliation before integration.
-- The complete input must be consumed. Unknown syntax or additional statements are errors, not ignored extensions.
-
-These are proposed restrictions for the first language profile, not limitations of RxJS itself.
-
-## Semantic validation beyond EBNF
-
-| Construct | Validation |
+| Reactive concept | TypeScript mechanism |
 | --- | --- |
-| workflow | Unique name within the compilation environment |
-| source array | Binding exists; its declared type is a numeric array; values are provided externally |
-| project each multiply | Input is a numeric Observable; factor is a safe integer |
-| retain first | Input is an Observable; count is a nonnegative safe integer |
-| sequence | Predecessor output types are assignable to successor input types |
-| result | No implicit connection, sharing or additional scheduler |
+| Topology and policy names | Literal types |
+| Family and strategy alternatives | Discriminated unions |
+| Structural order | Tuple types or staged generic constructors |
+| Value and port types | Generics and constrained types |
+| Parameterization | Typed operands and runtime validation |
+| Reactive composition | Generic functions |
+| RIM | Readonly, inspectable data |
+| Realization | Typed adapter to existing RxJS constructions |
 
-TypeScript types do not validate arbitrary external data at runtime. A binding environment must either guarantee its declarations or explicitly validate external values. Numeric semantics are ordinary JavaScript number multiplication, not exact integer arithmetic; overflow, NaN and other numeric edge behavior require separately specified constraints if relevant. RIL does not execute arbitrary embedded JavaScript.
+The first grammar permits one array source followed by zero or more compatible transformations. Value projection may change the value type; prefix retention preserves it.
 
-A source adaptation uses the canonical boundary policy `source.adapt`; Production is not silently added as a twelfth pipeable policy family.
+| Expression | Topology | Family / Strategy | Operand | Recipe |
+| --- | --- | --- | --- | --- |
+| source.array | 0 → 1 | Production / source.adapt | array binding | production/mode=adapt |
+| value.project | 1 → 1 | VAL / VAL.Project | projection binding (fn) | project/form=function |
+| lifetime.take | 1 → 1 | LIF / LIF.Take | n, prefix | gate/direction=take/position=head |
 
-## Proposed model projection
+Production is an existing API-boundary role, not an additional pipeable family.
 
-| Statement | Intention core | Existing legal grammar case |
-| --- | --- | --- |
-| source array numbers; | Production; 0 → 1; source.adapt; binding numbers | production/mode=adapt |
-| project each multiply 2; | Transformation; 1 → 1; VAL.Project; fn multiply(2) | project/form=function |
-| retain first 5; | Transformation; 1 → 1; LIF.Take; n=5, prefix | gate/direction=take/position=head |
+## Static and runtime validation
 
-Grammar-case identifiers reference existing constructive knowledge. Operators are not terminals of the RIL language.
+TypeScript supplies host syntax checks, symbol resolution, generics and inference. Encode legal discriminants and compatible composition in the API; use strict type checks and negative fixtures. Do not bypass compatibility with public any or unchecked type assertions. Imported data, numeric bounds and callback behavior need explicit validation or tests.
 
-## Round-trip targets
+Count is a nonnegative safe integer; zero completes without connecting upstream. The older RSG positive-count rule needs reconciliation if integrated. Numeric multiplication uses JavaScript number semantics. Domain computation belongs to the supplied function.
 
-For a valid supported AST A and its canonical generator:
+## Model and bindings
 
-```text
-parse(print(A)) ≡ A
-```
+Portable intention records store topology, strategy, parameters, dependencies and named binding references. Actual arrays and closures stay in the runtime environment. Do not serialize executable functions or infer binding identity from function names. Preserve available provenance without requiring BDD for direct TypeScript authoring.
 
-For the supported, representable RIM intention core C:
+## Realization
 
-```text
-analyze(parse(generate(C)), bindings) ≡ C
-```
+Expected result: Observable<number> for the reference numeric workflow. Candidate: from(numbers).pipe(map(double), take(5)). Construction and realization do not invoke the projection or start a subscription in this initial profile. No implicit scheduling or sharing.
 
-Equivalence means equality of normalized structure, not whitespace or original prose. Source spans, BDD provenance, runtime obligations and unresolved choices must be retained in a sidecar or extended syntax; they cannot round-trip through this minimal language alone. Generating a RIL expression from an unresolved model is not valid unless the missing decisions are explicitly represented or resolved.
-
-## Evolution
-
-Add only demonstrated constructions, with precise syntax, model mapping, legal recipe evidence, constraints, and independent behavioral obligations. Combination, distribution, consumption, dynamic expansion, flattening and timing will receive their own carefully scoped grammar extensions. No implementation of these extensions is claimed.
+This is an API design, not an implemented library. See [ROADMAP.md](ROADMAP.md) for acceptance gates.

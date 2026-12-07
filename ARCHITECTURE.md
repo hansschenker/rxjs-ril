@@ -1,57 +1,52 @@
-# RIL — Architectural role
+# RIL — Embedded DSL architecture
 
-## The critical transition
+**Accepted direction, 7 December 2026.** The only construction language in scope is the TypeScript-hosted expression API. See [ROADMAP.md](ROADMAP.md).
 
-The hardest problem in the Agent is recognizing reactive meaning in business language, not remembering which operator has which name. Business BDD may contain multiple intentions, unknown policies, and implicit assumptions. EBNF can constrain the representation of interpreted meaning; it cannot infer that meaning from prose by itself.
+## Responsibilities
 
-| Layer | Responsibility | Project |
+| Layer | Responsibility | Foundation |
 | --- | --- | --- |
-| Business BDD | Human requirements and expected behavior | rxjs-bdd |
-| Semantic interpretation | Normalize facts, trace them to clauses, identify missing decisions | rxjs-semantic-grammar |
-| RIL | Concrete syntax for formal reactive intentions | rxjs-ril |
-| RIM | Structured semantic representation, dependencies and trace | rxjs-rim |
-| Knowledge Graph | Candidate realization evidence | rxjs-semantic-topology |
-| Construction grammar and algebra | Legal typed recipe combinations and conditional composition laws | rxjs-topology-policy |
-| Execution | Connect the resulting description | RxJS 7.8.2 |
-| Formal semantics | Scoped local behavior and composition model | rxjs-formal-way |
-| Verification | Independent acceptance obligations and runtime evidence | rxjs-agent / rxjs-formal-way |
+| Business intention | Optional requirements and independent expectations | rxjs-bdd / rxjs-agent |
+| Semantic interpretation | Normalize and clarify meaning when needed | rxjs-semantic-grammar |
+| Embedded RIL | Typed reactive expression constructors | rxjs-ril |
+| TypeScript compiler | Host syntax, symbols, inference, static checks, JavaScript emission | TypeScript |
+| RIM | Inspectable intentions, dependencies, constraints and provenance | rxjs-rim |
+| Realization | Validate models, resolve operands, map recipes to native constructions | rxjs-topology-policy |
+| Knowledge | Canonical vocabulary and candidate evidence | rxjs-vocabulary / rxjs-semantic-topology |
+| Execution | Connect the Observable description | RxJS 7.8.2 |
+| Verification | Scoped formal contracts and independent observations | rxjs-formal-way / rxjs-agent |
 
-## One semantic model, many projections
+## Construction is not execution
 
-Adopt the guiding principle of RxJS Formal Way: one semantic model, many projections; independent runtime evidence.
-
-RIL is the textual representation of the *expressible portion* of the intention model. RIM also records original clause references, unresolved decisions, constraints and test obligations. Such metadata is not currently expressible in the proposed RIL syntax. Preserve it separately rather than discard it.
-
-```text
-RIL text  ← generate / parse →  RIL AST
-                                  ↓ semantic analysis
-                      RIM intention core + trace metadata
-                                  ↓ constrained candidate derivation
-                      Typed construction + RxJS description
-                                  ↓ connection
-                      Actual execution observations
+```mermaid
+flowchart TD
+    A["TypeScript-authored RIL expressions"] --> B["TypeScript type-check and emit"]
+    B --> C["Evaluate functional constructors"]
+    C --> D["RIM intention core + binding environment"]
+    D --> E["Runtime validation / typed realization"]
+    E --> F["Observable description"]
+    F --> G["Explicit subscription"]
+    G --> H["Values and lifecycle over time"]
 ```
 
-The parser answers whether the text is legal. The semantic validator resolves bindings and types, checks constraints, and distinguishes composition shape from execution topology. A candidate constructor must separately check compatibility with the existing Topology and Policy Grammar and Knowledge Graph.
+TypeScript validates the host language and encoded static constraints. It does not automatically validate external JSON, numeric ranges, callback purity, timing or cancellation. Types are erased. Preserve semantic tags and binding references as data. The compiler does not itself construct RIM or translate reactive policies into RxJS; our JavaScript constructors and realization functions do that.
 
-### Two complementary paths
+A portable RIM describes intentions. Actual arrays, functions and Observables belong in a separate binding environment. Readonly records are an API discipline, not a guarantee of deep immutability of bound objects. Realization maps validated intentions to native descriptions without connecting them.
 
-A business author may supply BDD and review the Agent's proposed RIL. A technical author may write RIL directly. Both paths use the same formal validator. When originating in business BDD, the Agent must retain evidence of which clauses justify the normalized intentions. The existing RSG fact normalizer can contribute to this mapping. We have not yet implemented a BDD-to-RIL translator.
+## Focus on reactive computation
 
-Do not request a topology or operator name from a user when the intention already determines it. Where the intention is incomplete (for example, sharing without retention or connection choices), return a partial model and ask for the missing business decision.
+Reuse the TypeScript parser, AST, diagnostics, inference and tooling. Define literal vocabulary, discriminated variants, generic port relationships and functional constructors. No classes or enums are required. Explicit validators cover constraints beyond the static type system.
 
-## Local versus global topology
+The first workflow combines a 0 → 1 source and two 1 → 1 transformations. External description topology is 0 → 1; array elements do not count as input ports. Later distribution's 1 → N refers to shared execution, not necessarily multiple returned Observable descriptions.
 
-One workflow can contain several reactive intentions. The first example combines a 0 → 1 source boundary and two 1 → 1 transformations. Its external description has no Observable input ports and one output Observable. Values in the array do not count as Observable ports.
+## Reuse existing semantics
 
-Distribution's 1 → N denotes shared execution among consumers, not necessarily multiple returned Observable descriptions. Higher-order streams, auxiliary control inputs and ownership require separate semantic rules. The first grammar is intentionally linear.
+Topology and Policy already has legal construction cases and an adapter compiler. Reuse through a reviewed typed bridge. Its dynamic API exposes unknown-valued results; adaptation must preserve RIL's type guarantees. RIM v0.1 covers the four concurrency cases; a versioned generalization or adapter is required.
 
-## Construction versus execution
+Formal Way supplies scoped execution models and composition guidance, not a replacement runtime. Independent expectations and observed notifications, subscription lifetime, callback order and teardown provide behavioral evidence.
 
-RIM captures intended structure and behavior. The Formal Way specifies the behavior of configured realizations, scoped by version, types, scheduling, connection ownership and environment assumptions. A syntactically valid, well-typed expression does not prove the desired behavior.
+## Scope
 
-Business acceptance obligations must also come from the original requirement, independently of the generated implementation. Otherwise the implementation would be used to define its own correctness.
+The Embedded DSL is the sole direction. No separate textual syntax, tokenizer, parser, independent compiler, arbitrary user code evaluation or new RxJS runtime is planned. Business interpretation is independent of the deterministic construction path.
 
-## Scope boundary
-
-The present checkpoint contains an EBNF proposal, one worked reference, and the integration plan. It is not a complete parser, compiler, language server or universal verification system. RIM v0.1 is limited to concurrency examples; the projection in this repository is an intention-core proposal, not a claim of schema conformance.
+This is a design checkpoint. Constructors, validation, RIM integration and realization remain to be implemented.

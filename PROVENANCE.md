@@ -4,7 +4,7 @@ The initial design builds on the following repositories and snapshots, rather th
 
 | Project | Pinned revision | Role |
 | --- | --- | --- |
-| [rxjs-bdd](https://github.com/hansschenker/rxjs-bdd/tree/2ff68e4b9c9c7266fd5e8a55cdb1f4939f43b42a) | 2ff68e4 | BDD and formal-language experience |
+| [rxjs-bdd](https://github.com/hansschenker/rxjs-bdd/tree/2ff68e4b9c9c7266fd5e8a55cdb1f4939f43b42a) | 2ff68e4 | Optional business requirements and independent expectations |
 | [rxjs-vocabulary](https://github.com/hansschenker/rxjs-vocabulary/tree/b3bf982dd375bf14e684d2f0c6307a3de7bcb695) | b3bf982 | Canonical four vocabularies |
 | [rxjs-semantic-grammar](https://github.com/hansschenker/rxjs-semantic-grammar/tree/2b1787721373cf61a11d38eb7b23d2d4b38f0f2a) | 2b17877 | Semantic fact inference |
 | [rxjs-rim](https://github.com/hansschenker/rxjs-rim/tree/c510892e113dabd3c521b573a69e9e39d7e45dd8) | c510892 | Intention model, reference cases and Explorer |

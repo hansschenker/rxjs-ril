@@ -13,7 +13,7 @@
 | Independent runtime evidence | Adopt | A generated implementation must not define its own acceptance criterion. |
 | Compositional pipeline semantics | Reuse at verification stage | Lift existing operator models and preserve both notification and cancellation paths. |
 | LTL temporal contracts | Introduce when needed | Express global freshness, safety, progress and termination requirements. |
-| TLA+ generation | Defer | Not a prerequisite for the first useful language/compiler slice. |
+| TLA+ generation | Defer | Not a prerequisite for the first useful Embedded DSL slice. |
 | Full dependent-type formalization | Defer | Typed representations and explicit semantic validation are sufficient to start. |
 
 Do not expose automata theory as a prerequisite for writing the first RIL expressions. Formal machinery stays behind the user-facing language. The existing Formal Way remains an authoritative scoped reference, not code to duplicate in RIL.
@@ -25,7 +25,7 @@ The [Formal Way README](https://github.com/hansschenker/rxjs-formal-way/blob/903
 ### Construction versus behavior
 
 ```text
-Construction: valid RIL → RIM → legal recipe → candidate RxJS expression
+Construction: typed RIL constructors → RIM → legal recipe → candidate RxJS expression
 Semantics:    configured operator → M = (S, S₀, Z, A, T, G)
 Verification: intended obligations + scoped model + actual RxJS observations
 ```
@@ -39,9 +39,9 @@ G : S × Z → A*
 
 These are the same pre-event-state projections of a combined reaction. Arbitrary payloads and retained state make the reference models extended symbolic transducers, not necessarily finite automata.
 
-### Example: retain first 5
+### Example: lifetime.take(5)
 
-The RIL statement denotes a prefix bound, not a request to return an array or to wait for successful source completion. The candidate take(5) has successful value-shape T* → T[0..5].
+The embedded RIL expression denotes a prefix bound, not a request to return an array or to wait for successful source completion. The candidate take(5) has successful value-shape T* → T[0..5].
 
 The [take model](https://github.com/hansschenker/rxjs-formal-way/blob/9034dadb805bf0a6e45801e05f2d83cf7290eca3/operators/take.md) specifies forwarding, successful completion at the limit, early source completion, error propagation and cancellation without synthetic completion. Zero count completes without connecting upstream. Its scope is nonnegative safe-integer counts and atomic non-reentrant observations.
 
@@ -68,8 +68,8 @@ Read the [formal method](https://github.com/hansschenker/rxjs-formal-way/blob/90
 
 ## Verification architecture
 
-1. Derive business acceptance obligations from the original BDD, not just the generated code.
-2. Check RIL syntax and semantic constraints.
+1. Derive independent business acceptance obligations from the original requirement; BDD is optional. Do not derive them solely from the realization.
+2. Check TypeScript static constraints and validate runtime RIM records and bindings.
 3. Resolve compatible construction rules and implementation candidates.
 4. Bind the selected configuration to a versioned Formal Way model if covered.
 5. Compare model predictions and independent native RxJS notifications, callback outcomes and resource lifetimes.
@@ -79,4 +79,4 @@ RIL validation, local model conformance, bounded composition exploration, and in
 
 ## Research boundary
 
-The first language grammar contains only source adaptation, numeric projection and prefix retention. Actual parser/compiler integration, running Formal Way tests, and integrating its composition kernel are future steps. No repository other than rxjs-ril is modified by this design checkpoint.
+The first Embedded DSL profile contains source adaptation, value projection and prefix retention. Typed constructors, composition, RIM integration, realization, running Formal Way tests and integrating its composition kernel are future steps. No repository other than rxjs-ril is modified by this design checkpoint.

@@ -1,52 +1,134 @@
-# RIL roadmap — small verified steps
+# RIL roadmap — TypeScript Embedded DSL
 
-RIL is a component of the Agent's M03 interpretation work and a bridge toward M04/M05 construction. These checkpoints do not replace the Agent roadmap or the unrelated M03 of Formal Way.
+**Architecture decision accepted 7 December 2026 · Design revision 0.2 · RxJS 7.8.2**
 
-## Implementation roadmap
+**Next session: RIL-01 — Typed Reactive Vocabulary.**
 
-**Agreed on 7 December 2026: the next session is RIL-01 — Tokenizer and Parser.**
+RIL is a TypeScript Embedded Domain-Specific Language (eDSL). RIM is its inspectable semantic representation. Take TypeScript's existing language infrastructure as our foundation. Concentrate on the RxJS-related features: typed reactive vocabulary, legal composition, model construction, policy realization and behavior verification.
 
-Focus on the deterministic Construction Path: RIL → Tokens → AST → Semantic Analysis → RIM. Operator selection and RxJS generation follow after the formal intention model is established.
+The standalone EBNF language and parser-first roadmap are superseded and removed from the active project. There is no alternate external-language track. We will not implement a standalone tokenizer, parser, textual AST or independent language compiler.
+
+## Construction path
+
+```mermaid
+flowchart TD
+    T["RIL · TypeScript Embedded DSL"] --> C["TypeScript compiler · static constraints"]
+    C --> R["Evaluate functional constructors · RIM"]
+    R --> V["Validate model and resolve bindings"]
+    V --> P["Reuse Topology and Policy adapters"]
+    P --> D["RxJS Observable description"]
+    D --> E["Explicit connection · execution"]
+    E --> X["Independent behavioral evidence"]
+```
+
+TypeScript type-checks and emits the source. Evaluating the JavaScript constructors creates intention records; realization creates an Observable description. Neither construction nor realization opens a subscription in this initial profile. Portable records contain symbolic binding references; actual values and closures belong in a separate runtime environment. TypeScript does not automatically prove behavior, numeric bounds or cancellation.
+
+## 1. Implementation roadmap
 
 | Milestone | Objective | Result | Status |
 | --- | --- | --- | --- |
-| RIL-00 | Define the language | EBNF specification | Established |
-| **RIL-01** | Recognize the language | Tokenizer and Parser | **Next session** |
-| RIL-02 | Understand the expression | Semantic Analyzer | Planned |
-| RIL-03 | Verify the representation | Round-trip transformation | Planned |
-| RIL-04 | Integrate RIM | Canonical Intermediate Representation | Planned |
-| RIL-05 | Generate RxJS | First working Compiler | Planned |
-| RIL-06 | Extend the language | Additional reactive constructions | Planned |
+| RIL-00 | Choose architecture | TypeScript Embedded DSL | Established |
+| **RIL-01** | Define typed reactive vocabulary | Literal types, discriminated unions, typed node constructors | **Next session** |
+| RIL-02 | Define typed reactive grammar | Legal ordered composition and compatible ports | Planned |
+| RIL-03 | Construct RIM | Inspectable versioned model and runtime validation | Planned |
+| RIL-04 | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | Planned |
+| RIL-05 | Verify the vertical slice | Independent type, model, notification and lifetime tests | Planned |
+| RIL-06 | Make construction visible | Interactive RIL Playground and VitePress guide | Planned |
 
-## Implementation scope
+Each milestone has an acceptance gate. Testing starts with RIL-01; RIL-05 is integrated acceptance. Extend the language only after the initial slice is verified.
 
-| Checkpoint | Goal | State |
+## 2. RIL-01 — Typed Reactive Vocabulary
+
+Start with three constructions; reference the pinned Vocabulary and Topology and Policy Grammar rather than duplicate their catalogues.
+
+| Construct | Topology | Family / Strategy | Parameterization |
+| --- | --- | --- | --- |
+| Array source | 0 → 1 | Production boundary / source.adapt | named array binding |
+| Value projection | 1 → 1 | VAL / VAL.Project | fn: named projection |
+| Prefix limit | 1 → 1 | LIF / LIF.Take | n: nonnegative safe integer; head |
+
+Use literal discriminants, type aliases, readonly model data and generics for source outputs and transformation input/output types. Types are erased at runtime: preserve semantic tags and operand roles as data. Production is an API-boundary role, not an additional pipeable policy family. Keep business functions outside reactive mechanics.
+
+**Deliverables:** proposed `src/vocabulary.ts`, `src/constructors.ts`, strict TypeScript configuration, positive/negative type fixtures, unit tests, three reference nodes. Review and pin dependency versions at implementation; Node 22 and TypeScript 5.8.3 from Formal Way are a starting baseline.
+
+**Acceptance:** construct the three typed nodes. Reject wrong operand types and illegal discriminant combinations statically. Validate dynamic counts: nonnegative safe integers including zero; reject negative, fractional, NaN, infinite and unsafe values at runtime. No calls to domain functions or subscriptions during construction. Run strict `tsc --noEmit`, negative `@ts-expect-error` fixtures and constructor tests. No full composition, RIM migration or realization yet.
+
+## 3. RIL-02 — Typed Reactive Grammar
+
+One source followed by zero or more type-compatible transformations. Express order and compatibility through constrained generic functions and discriminated unions.
+
+```text
+Workflow<T> = Source<T₀>, Transformation<T₀,T₁>, …, Transformation<Tₙ₋₁,T>
+```
+
+This is a schematic type relation, not standalone source syntax. Prefix retention preserves its input value type. Prefer the simplest sound composition API; test heterogeneous inference before choosing variadic tuples. A staged generic builder is a possible implementation. Do not use public any or unchecked assertions to conceal incompatible ports.
+
+**Deliverables:** proposed `src/grammar.ts`, workflow constructor, type compatibility fixtures.
+
+**Acceptance:** accept a source-only workflow, DoubleNumbers and repeated transformations. Reject missing source, additional source in the middle and incompatible projection types. Verify that a type-changing projection followed by a compatible projection and prefix limit preserves the final type. Report any narrower implemented profile explicitly. No implicit sharing, scheduling or consumption.
+
+## 4. RIL-03 — RIM Construction
+
+Construct inspectable data, not opaque operator functions. Retain node IDs, topology, family, strategy or boundary policy, parameters and ordered dependencies. Separate the portable intention core from runtime bindings. Named function references identify closures without serializing executable code or relying on inferred function names. Preserve available provenance; TypeScript-authored intentions do not require fabricated BDD clauses.
+
+The existing rxjs-rim v0.1 schema is concurrency-specific. Propose a versioned general intention core or adapter; preserve the four existing concurrency fixtures and trace obligations. Coordinate changes to that repository at this milestone.
+
+**Deliverables:** proposed `src/model.ts`, `src/validate.ts`, binding contract, versioned schema, example JSON.
+
+**Acceptance:** DoubleNumbers yields three linked intentions and external description topology 0 → 1. Portable model round-trips through JSON without losing references. Reject invalid imported data, duplicate IDs, missing bindings, incompatible dependencies and unsupported recipes before realization. Validate binding declarations and required shapes; do not claim to prove arbitrary callback behavior.
+
+## 5. RIL-04 — RxJS Realization
+
+Reuse the existing [Topology and Policy implementation](https://github.com/hansschenker/rxjs-topology-policy/blob/ee19e524babefb0451f79b04ab3c65cea3c84c42/IMPLEMENTATION.md). Its describePolicy / compileRecipe API handles symbolic recipes and bindings.
+
+| RIM intention | Pinned grammar case | Native candidate |
 | --- | --- | --- |
-| RIL-00 | Save architecture, agreed Formal Way decisions, first EBNF and example | Design recorded |
-| RIL-01 | Implement tokenizer/parser for the exact grammar; source locations and diagnostic errors | Next session |
-| RIL-02 | Validate binding types, operands, ordered dependencies; normalize into an intention-core model | Planned |
-| RIL-03 | Generate canonical RIL and verify AST/model round trips, preserving trace sidecar | Planned |
-| RIL-04 | Reconcile RSG and RIM schemas, query existing constructive grammar and Knowledge Graph | Planned |
-| RIL-05 | Generate one candidate RxJS description and independently verify the first reference cases | Planned |
-| RIL-06 | Add next constructions incrementally with explicit policy choices and tests | Planned |
+| source.adapt | production/mode=adapt | from |
+| VAL.Project | project/form=function | map |
+| LIF.Take, head | gate/direction=take/position=head | take |
 
-## Next session — RIL-01
+The dynamic compiler exposes unknown-valued results. Review and implement a typed bridge that checks recipe kind and maintains the relationship between declared ports, bindings and selected adapter. Do not silently cast arbitrary dynamic recipes to trusted typed outputs. Prefer the smallest reuse boundary; if reuse is blocked, document the reason and review a narrow native-operator fallback rather than duplicate the policy compiler.
 
-Use the committed [DoubleNumbers reference expression](examples/double-numbers.ril) and [EBNF grammar](spec/ril.ebnf). Implement a functional, class-free TypeScript tokenizer and parser with source-located diagnostics and property-based verification. A first RIL Playground may expose the token stream and AST; RIM and generated RxJS views remain future milestones.
+**Deliverables:** proposed `src/realize.ts`, adapter contract, integration tests against RxJS 7.8.2.
 
-Keep Business BDD translation, LLM interpretation, Knowledge Graph reasoning, optimization, code generation and RxJS runtime verification outside this milestone. No additional language constructs are required.
+**Acceptance:** realize the reference intention as Observable<number>. Preserve selected order, source semantics, take(0), synchronous delivery and independent execution. Do not invoke the projection or subscribe during realization. General TypeScript source-code emission is unnecessary.
 
-## Acceptance for the first parser milestone
+## 6. RIL-05 — Independent Verification
 
-- Parse the committed reference expression without relying on RxJS operator names.
-- Accept legal whitespace, zero count, signed factors and repeated valid transformations.
-- Reject missing source, malformed delimiters, unknown statements, keyword identifiers, malformed numeric tokens and trailing garbage.
-- Report syntax errors with source locations.
-- Keep syntax checks distinct from semantic constraints such as safe-integer bounds and binding resolution.
-- Run without invoking any domain functions or opening any Observable connections.
+Apply the adopted [Formal Way decisions](FORMAL-WAY-INTEGRATION.md). Derive expectations independently of the adapter. Verify static types, model data and actual RxJS observations separately. Use fast-check for arrays, counts and bounded chains; use TestScheduler or instrumented sources for lifetime checks. Record seeds, counterexamples and scope.
 
-The grammar and fixtures are the source of parser tests, not a claim that the parser already exists.
+**Acceptance:** DoubleNumbers emits [2,4,6,8,10] and completes for [1,2,3,4,5,6,7]. Empty and short inputs complete correctly. Verify take(0) without source subscription, early upstream release, downstream cancellation without synthetic completion, projection failure and independent subscriptions. Observe callback and subscription counts, not only output arrays. Run strict type checks and runtime/property tests together in CI. Reuse scoped Formal Way models when supported; report gaps, not universal verification.
 
-## Acceptance for integration
+## 7. RIL-06 — RIL Playground
 
-Maintain traceability to the original BDD, distinguish local from external topology, retain incomplete decisions, validate legal recipe references, and preserve the current versioned RIM contracts. Resolve the zero-count domain difference in RSG. Verify notifications and subscription lifetime separately, with explicit environment assumptions. Start with the simplest witness before introducing arbitrary graph composition, sharing, timing or higher-order cancellation.
+Build a framework-free Vite/VitePress presentation around a structured expression builder using the supported constructors. Show TypeScript expressions, RIM records, candidate RxJS expression, diagnostics, export and actual results after explicit Connect. Provide Disconnect where meaningful. Do not evaluate arbitrary user-supplied code.
+
+**Acceptance:** select valid constructions, change parameters, inspect validation, export the model and connect to the native description. Distinguish predicted from observed behavior. Verify production build and UI interactions before claiming a working playground.
+
+## 8. Shared reference expression
+
+Proposed API; not implemented:
+
+```ts
+const numbers = [1, 2, 3, 4, 5, 6, 7];
+const double = (n: number) => n * 2;
+
+const intention = workflow(
+  "DoubleNumbers",
+  source.array("numbers", numbers),
+  value.project("double", double),
+  lifetime.take(5)
+);
+
+const numbers$ = realize(intention);
+```
+
+The binding-name arguments are proposed to make portable RIM inspectable. The signatures may be refined while retaining this meaning. Candidate realization: from(numbers).pipe(map(double), take(5)). Connection is separate.
+
+## 9. Scope discipline
+
+No standalone language compiler, tokenizer or parser. No LLM interpretation, BDD translation, comprehensive Knowledge Graph reasoning, optimization or arbitrary graph composition in the initial slice. Business BDD remains useful for independent expectations, not as a mandatory construction step. No new RxJS runtime, implicit sharing or scheduler.
+
+After RIL-06, extend the vocabulary, grammar, model, adapters and tests together, one reactive construction at a time.
+
+**Reuse the language. Define the reactive grammar. Construct the intention. Realize the computation. Verify the behavior.**
