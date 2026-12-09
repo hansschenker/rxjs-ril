@@ -6,7 +6,7 @@
 
 | Layer | Responsibility | Foundation |
 | --- | --- | --- |
-| Business intention | Optional requirements and independent expectations | rxjs-bdd / rxjs-agent |
+| Business intention | Optional requirements and independent expectations | rxjs-bdd / future agent |
 | Semantic interpretation | Normalize and clarify meaning when needed | rxjs-semantic-grammar |
 | Embedded RIL | Typed reactive expression constructors | rxjs-ril |
 | TypeScript compiler | Host syntax, symbols, inference, static checks, JavaScript emission | TypeScript |
@@ -14,7 +14,7 @@
 | Realization | Validate models, resolve operands, map recipes to native constructions | rxjs-topology-policy |
 | Knowledge | Canonical vocabulary and candidate evidence | rxjs-vocabulary / rxjs-semantic-topology |
 | Execution | Connect the Observable description | RxJS 7.8.2 |
-| Verification | Scoped formal contracts and independent observations | rxjs-formal-way / rxjs-agent |
+| Verification | Scoped formal contracts and independent observations | rxjs-formal-way / rxjs-construction-engine |
 
 ## Construction is not execution
 
@@ -49,4 +49,4 @@ Formal Way supplies scoped execution models and composition guidance, not a repl
 
 The Embedded DSL is the sole direction. No separate textual syntax, tokenizer, parser, independent compiler, arbitrary user code evaluation or new RxJS runtime is planned. Business interpretation is independent of the deterministic construction path.
 
-RIL-01 implements the three local typed constructors and operand checks. Composition validation, versioned RIM integration and realization remain to be implemented.
+RIL-01 implements three local typed constructors and operand checks. RIL-02 implements statically checked linear composition, ordered intention records and separate bindings. Versioned RIM integration, import validation, binding resolution and RxJS realization remain to be implemented. The Construction Engine is the current objective; an autonomous RxJS Agent is a future objective.

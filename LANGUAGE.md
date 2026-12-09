@@ -2,7 +2,7 @@
 
 RIL is embedded in TypeScript. Ordinary expressions, domain-specific types and functional constructors describe the Reactive Computation Model. It has no independent concrete syntax.
 
-## First composed expression (proposed API)
+## First composed expression (implemented API)
 
 ```ts
 const numbers = [1, 2, 3, 4, 5, 6, 7];
@@ -14,11 +14,9 @@ const intention = workflow(
   value.project("double", double),
   lifetime.take(5)
 );
-
-const numbers$ = realize(intention);
 ```
 
-The array and projection are named runtime bindings. Construction yields an inspectable model rather than an already-connected stream. The three individual constructors are implemented in RIL-01; the workflow and realization functions remain proposed.
+The array and projection are named runtime bindings. Construction yields an inspectable model rather than an already-connected stream. The individual constructors are implemented in RIL-01 and the workflow function in RIL-02. The realize function remains proposed.
 
 ## Vocabulary and grammar
 
@@ -33,7 +31,7 @@ The array and projection are named runtime bindings. Construction yields an insp
 | RIM | Readonly, inspectable data |
 | Realization | Typed adapter to existing RxJS constructions |
 
-The first grammar permits one array source followed by zero or more compatible transformations. Value projection may change the value type; prefix retention preserves it.
+The implemented linear grammar permits exactly one array source followed by a statically known finite tuple of zero or more compatible transformations. Value projection may change the value type; prefix retention preserves it. For union inputs, each possible current value type must be assignable to the next projection's input. Optional tuples and arbitrary-length dynamic arrays of transformations are rejected by the static API. The output type is inferred via WorkflowOutput; no values are evaluated to infer it.
 
 | Expression | Topology | Family / Strategy | Operand | Recipe |
 | --- | --- | --- | --- | --- |
@@ -57,4 +55,4 @@ Portable intention records store topology, strategy, parameters, dependencies an
 
 Expected result: Observable<number> for the reference numeric workflow. Candidate: from(numbers).pipe(map(double), take(5)). Construction and realization do not invoke the projection or start a subscription in this initial profile. No implicit scheduling or sharing.
 
-The RIL-01 constructors and literal types are implemented; the complete workflow API remains a design. See [RIL-01](docs/RIL-01.md) and [ROADMAP.md](ROADMAP.md) for acceptance gates.
+The RIL-01 constructors and RIL-02 linear workflow grammar are implemented. General RIM construction and validation, binding resolution and RxJS realization remain future milestones. See [RIL-01](docs/RIL-01.md), [RIL-02](docs/RIL-02.md) and [ROADMAP.md](ROADMAP.md) for acceptance gates.

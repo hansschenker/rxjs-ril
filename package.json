@@ -1,9 +1,11 @@
 {
   "name": "rxjs-ril",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
@@ -11,5 +13,7 @@
     "check": "npm run typecheck && npm test",
     "example": "npm run build && node dist/examples/double-numbers.js"
   },
-  "devDependencies": { "typescript": "5.8.3" }
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
 }

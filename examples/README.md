@@ -1,10 +1,10 @@
 # First reference expression — DoubleNumbers
 
-## RIL-01 — Actual constructor example
+## RIL-02 — Actual composed workflow
 
-Run `npm run example` to print the three records from [double-numbers.ts](double-numbers.ts). The portable records can be serialized independently of their runtime bindings.
+Run `npm run example` to print the ordered workflow from [double-numbers.ts](double-numbers.ts). The portable records can be serialized independently of their runtime bindings.
 
-## Composed Embedded RIL (proposed API)
+## Composed Embedded RIL (implemented API)
 
 ```ts
 const numbers = [1, 2, 3, 4, 5, 6, 7];
@@ -16,11 +16,9 @@ const intention = workflow(
   value.project("double", double),
   lifetime.take(5)
 );
-
-const numbers$ = realize(intention);
 ```
 
-The individual constructors are implemented; `workflow` and `realize` remain proposals. The explicit names identify bindings. Construction yields a model; realization yields a description. Subscription is separate.
+The individual constructors and `workflow` are implemented. The explicit names identify bindings. Construction yields an ordered typed intention draft; future realization will yield an Observable description. Subscription is separate. See [RIL-02](../docs/RIL-02.md) for verification.
 
 ## Derived intention core (proposed)
 

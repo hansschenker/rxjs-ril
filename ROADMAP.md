@@ -2,7 +2,7 @@
 
 **Architecture decision accepted 7 December 2026 · Design revision 0.2 · RxJS 7.8.2**
 
-**Current checkpoint: RIL-01 implemented and locally verified. Next: RIL-02 — Typed Reactive Grammar.**
+**Current checkpoint: RIL-02 implemented and locally verified. Next: RIL-03 — RIM Construction.**
 
 RIL is a TypeScript Embedded Domain-Specific Language (eDSL). RIM is its inspectable semantic representation. Take TypeScript's existing language infrastructure as our foundation. Concentrate on the RxJS-related features: typed reactive vocabulary, legal composition, model construction, policy realization and behavior verification.
 
@@ -29,8 +29,8 @@ TypeScript type-checks and emits the source. Evaluating the JavaScript construct
 | --- | --- | --- | --- |
 | RIL-00 | Choose architecture | TypeScript Embedded DSL | Established |
 | RIL-01 | Define typed reactive vocabulary | Literal types, discriminated unions, typed node constructors | Implemented; local checks passed |
-| **RIL-02** | Define typed reactive grammar | Legal ordered composition and compatible ports | **Next milestone** |
-| RIL-03 | Construct RIM | Inspectable versioned model and runtime validation | Planned |
+| RIL-02 | Define typed reactive grammar | Legal ordered composition and compatible ports | Implemented; local checks passed |
+| **RIL-03** | Construct RIM | Inspectable versioned model and runtime validation | **Next milestone** |
 | RIL-04 | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | Planned |
 | RIL-05 | Verify the vertical slice | Independent type, model, notification and lifetime tests | Planned |
 | RIL-06 | Make construction visible | Interactive RIL Playground and VitePress guide | Planned |
@@ -56,6 +56,8 @@ Use literal discriminants, type aliases, readonly model data and generics for so
 **Acceptance:** construct the three typed nodes. Reject wrong operand types and illegal discriminant combinations statically. Validate dynamic counts: nonnegative safe integers including zero; reject negative, fractional, NaN, infinite and unsafe values at runtime. No calls to domain functions or subscriptions during construction. Run strict `tsc --noEmit`, negative `@ts-expect-error` fixtures and constructor tests. No full composition, RIM migration or realization yet.
 
 ## 3. RIL-02 — Typed Reactive Grammar
+
+Implemented in [src/grammar.ts](src/grammar.ts), using a finite variadic tuple and conditional type checks. See [RIL-02 evidence](docs/RIL-02.md). Arbitrary-length dynamic arrays of stages and optional tuple positions are deliberately excluded from the statically checked API. Runtime guards check names and order of constructor-produced nodes, not arbitrary imported records or callback behavior. The portable ordered intention list is a draft, not a versioned RIM model. Named binding resolution, collisions and full import validation remain RIL-03.
 
 One source followed by zero or more type-compatible transformations. Express order and compatibility through constrained generic functions and discriminated unions.
 
@@ -109,7 +111,7 @@ Build a framework-free Vite/VitePress presentation around a structured expressio
 
 ## 8. Shared reference expression
 
-Proposed API; not implemented:
+The three constructors and workflow composition are implemented. The realization call in the following example remains proposed until RIL-04:
 
 ```ts
 const numbers = [1, 2, 3, 4, 5, 6, 7];

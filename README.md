@@ -4,7 +4,7 @@
 
 **Hans Schenker, with the help of OpenAI ChatGPT (GPT-6.2)** — 7 December 2026.
 
-**RIL-01 · version 0.2.1 · RxJS 7.8.2 target · TypeScript Embedded DSL**
+**RIL-02 · version 0.2.2 · RxJS 7.8.2 target · TypeScript Embedded DSL**
 
 > Reuse the language. Define the reactive grammar. Construct the intention. Realize the computation. Verify the behavior.
 
@@ -41,7 +41,7 @@ const projection = value.project('double', double);
 const selection = lifetime.take(5);
 ```
 
-Each constructor returns an immutable intention record and separate typed runtime bindings. Only the three individual constructors are implemented. All 10 topologies, 11 families, 55 strategies and 15 parameter categories are available as literal unions. A discriminated family/strategy union prevents illegal pairings. See [RIL-01](docs/RIL-01.md) for the scope and evidence.
+Each constructor returns an immutable intention record and separate typed runtime bindings. Three individual constructors and their linear composition are implemented. All 10 topologies, 11 families, 55 strategies and 15 parameter categories are available as literal unions. A discriminated family/strategy union prevents illegal pairings. See [RIL-01](docs/RIL-01.md) for the scope and evidence.
 
 ```sh
 npm install
@@ -49,9 +49,9 @@ npm run check
 npm run example
 ```
 
-## Future composed workflow
+## RIL-02 — Implemented typed reactive grammar
 
-Proposed composition and realization API (RIL-02 onward, not implemented):
+The following expression now constructs a typed workflow using the existing constructors. It does not execute the computation.
 
 ```ts
 const numbers = [1, 2, 3, 4, 5, 6, 7];
@@ -63,8 +63,6 @@ const intention = workflow(
   value.project("double", double),
   lifetime.take(5)
 );
-
-const numbers$ = realize(intention);
 ```
 
 | Construct | Topology | Strategy | Candidate |
@@ -73,7 +71,7 @@ const numbers$ = realize(intention);
 | Projection | 1 → 1 | VAL.Project | map(double) |
 | Prefix | 1 → 1 | LIF.Take | take(5) |
 
-RIM records the reactive meaning. Portable records keep symbolic references; the binding environment supplies actual values and functions. The description has independent execution by default; no implicit sharing, scheduling or connection.
+The inferred type is Workflow<number>. The ordered intention records and runtime bindings are separate. The candidate operators above illustrate future realization, not an executed Observable. The linear grammar accepts exactly one source and a statically known finite tuple of compatible transformations. See [RIL-02](docs/RIL-02.md) for type constraints, evidence and limits.
 
 ## Roadmap
 
@@ -81,8 +79,8 @@ RIM records the reactive meaning. Portable records keep symbolic references; the
 | --- | --- | --- |
 | RIL-00 | Embedded DSL architecture | Established |
 | RIL-01 | Typed Reactive Vocabulary | Implemented; local checks passed |
-| **RIL-02** | Typed Reactive Grammar | **Next milestone** |
-| RIL-03 | RIM Construction | Planned |
+| RIL-02 | Typed Reactive Grammar | Implemented; local checks passed |
+| **RIL-03** | RIM Construction | **Next milestone** |
 | RIL-04 | RxJS Realization | Planned |
 | RIL-05 | Independent Verification | Planned |
 | RIL-06 | RIL Playground | Planned |
@@ -131,6 +129,6 @@ Project-level attribution does not imply a ChatGPT GitHub account.
 
 ## Status
 
-RIL-01 implements and locally verifies the typed vocabulary and three intention constructors. It is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. No RxJS realization, composed workflow grammar or RIM schema migration is implemented. See [RIL-01 evidence](docs/RIL-01.md).
+RIL-01 and RIL-02 implement and locally verify the typed vocabulary, three intention constructors and linear composition. RIL is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. No RxJS realization or general RIM schema migration is implemented. See [RIL-01 evidence](docs/RIL-01.md) and [RIL-02 evidence](docs/RIL-02.md).
 
 **Vocabulary names. Grammar constructs. Semantics explains. Algebra composes. Verification validates.**
