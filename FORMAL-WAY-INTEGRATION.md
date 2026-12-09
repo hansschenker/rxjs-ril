@@ -79,4 +79,4 @@ RIL validation, local model conformance, bounded composition exploration, and in
 
 ## Research boundary
 
-The first Embedded DSL profile contains source adaptation, value projection and prefix retention. Typed constructors, composition, RIM integration, realization, running Formal Way tests and integrating its composition kernel are future steps. No repository other than rxjs-ril is modified by this design checkpoint.
+The first Embedded DSL profile contains source adaptation, value projection and prefix retention. The three typed constructors are implemented at RIL-01; composition, RIM integration, realization and Formal Way integration remain future steps. No repository other than rxjs-ril is modified by this design checkpoint.

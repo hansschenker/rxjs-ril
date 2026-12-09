@@ -49,4 +49,4 @@ Formal Way supplies scoped execution models and composition guidance, not a repl
 
 The Embedded DSL is the sole direction. No separate textual syntax, tokenizer, parser, independent compiler, arbitrary user code evaluation or new RxJS runtime is planned. Business interpretation is independent of the deterministic construction path.
 
-This is a design checkpoint. Constructors, validation, RIM integration and realization remain to be implemented.
+RIL-01 implements the three local typed constructors and operand checks. Composition validation, versioned RIM integration and realization remain to be implemented.

@@ -2,7 +2,7 @@
 
 **Architecture decision accepted 7 December 2026 · Design revision 0.2 · RxJS 7.8.2**
 
-**Next session: RIL-01 — Typed Reactive Vocabulary.**
+**Current checkpoint: RIL-01 implemented and locally verified. Next: RIL-02 — Typed Reactive Grammar.**
 
 RIL is a TypeScript Embedded Domain-Specific Language (eDSL). RIM is its inspectable semantic representation. Take TypeScript's existing language infrastructure as our foundation. Concentrate on the RxJS-related features: typed reactive vocabulary, legal composition, model construction, policy realization and behavior verification.
 
@@ -28,8 +28,8 @@ TypeScript type-checks and emits the source. Evaluating the JavaScript construct
 | Milestone | Objective | Result | Status |
 | --- | --- | --- | --- |
 | RIL-00 | Choose architecture | TypeScript Embedded DSL | Established |
-| **RIL-01** | Define typed reactive vocabulary | Literal types, discriminated unions, typed node constructors | **Next session** |
-| RIL-02 | Define typed reactive grammar | Legal ordered composition and compatible ports | Planned |
+| RIL-01 | Define typed reactive vocabulary | Literal types, discriminated unions, typed node constructors | Implemented; local checks passed |
+| **RIL-02** | Define typed reactive grammar | Legal ordered composition and compatible ports | **Next milestone** |
 | RIL-03 | Construct RIM | Inspectable versioned model and runtime validation | Planned |
 | RIL-04 | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | Planned |
 | RIL-05 | Verify the vertical slice | Independent type, model, notification and lifetime tests | Planned |
@@ -38,6 +38,8 @@ TypeScript type-checks and emits the source. Evaluating the JavaScript construct
 Each milestone has an acceptance gate. Testing starts with RIL-01; RIL-05 is integrated acceptance. Extend the language only after the initial slice is verified.
 
 ## 2. RIL-01 — Typed Reactive Vocabulary
+
+Implemented in [src](src), with [local verification evidence and scope](docs/RIL-01.md). The first milestone does not implement workflow composition or realization.
 
 Start with three constructions; reference the pinned Vocabulary and Topology and Policy Grammar rather than duplicate their catalogues.
 

@@ -11,6 +11,10 @@ The initial design builds on the following repositories and snapshots, rather th
 | [rxjs-semantic-topology](https://github.com/hansschenker/rxjs-semantic-topology/tree/39930c3eaf4335890c5404d6af717c7f13671049) | 39930c3 | Connected knowledge and candidate rules |
 | [rxjs-topology-policy](https://github.com/hansschenker/rxjs-topology-policy/tree/ee19e524babefb0451f79b04ab3c65cea3c84c42) | ee19e52 | Typed recipe grammar and composition algebra |
 | [rxjs-formal-way](https://github.com/hansschenker/rxjs-formal-way/tree/9034dadb805bf0a6e45801e05f2d83cf7290eca3) | 9034dad | Formal behavior, ownership and verification |
-| [rxjs-agent](https://github.com/hansschenker/rxjs-agent/tree/06e27df49e2c6c7dbfb887f2956c516eb2151e2b) | 06e27df | Integrated research roadmap |
+| [rxjs-construction-engine (formerly rxjs-agent)](https://github.com/hansschenker/rxjs-construction-engine/tree/06e27df49e2c6c7dbfb887f2956c516eb2151e2b) | 06e27df | Integrated research roadmap |
 
 The branch-head revisions were retrieved on 7 December 2026. Formal Way's documented acceptance counts refer to its earlier recorded checkpoints, not fresh execution in RIL. These references are architectural provenance; they are not installed dependencies.
+
+## RIL-01 registry reuse
+
+The literal identifiers in `src/vocabulary.ts` match all four arrays of the Construction Engine's [M01 canonical registry](https://github.com/hansschenker/rxjs-construction-engine/blob/1ef6b9ac78d4d1a1d969c4dfec9662870b248674/packages/semantic-vocabulary/src/canonical.ts). The registry itself identifies the pinned canonical Vocabulary revision above. A read-only comparison during authoring verified all identifiers in their original order. The local runtime tests check counts, uniqueness and family memberships. This is a pinned snapshot, not a second authoritative vocabulary. The extra source.adapt boundary policy is not a new canonical family.

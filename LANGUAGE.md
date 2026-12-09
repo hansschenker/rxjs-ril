@@ -2,7 +2,7 @@
 
 RIL is embedded in TypeScript. Ordinary expressions, domain-specific types and functional constructors describe the Reactive Computation Model. It has no independent concrete syntax.
 
-## First expression (proposed API)
+## First composed expression (proposed API)
 
 ```ts
 const numbers = [1, 2, 3, 4, 5, 6, 7];
@@ -18,7 +18,7 @@ const intention = workflow(
 const numbers$ = realize(intention);
 ```
 
-The array and projection are named runtime bindings. Construction yields an inspectable model rather than an already-connected stream. Exact signatures will be established in RIL-01 and RIL-02.
+The array and projection are named runtime bindings. Construction yields an inspectable model rather than an already-connected stream. The three individual constructors are implemented in RIL-01; the workflow and realization functions remain proposed.
 
 ## Vocabulary and grammar
 
@@ -57,4 +57,4 @@ Portable intention records store topology, strategy, parameters, dependencies an
 
 Expected result: Observable<number> for the reference numeric workflow. Candidate: from(numbers).pipe(map(double), take(5)). Construction and realization do not invoke the projection or start a subscription in this initial profile. No implicit scheduling or sharing.
 
-This is an API design, not an implemented library. See [ROADMAP.md](ROADMAP.md) for acceptance gates.
+The RIL-01 constructors and literal types are implemented; the complete workflow API remains a design. See [RIL-01](docs/RIL-01.md) and [ROADMAP.md](ROADMAP.md) for acceptance gates.

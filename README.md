@@ -4,7 +4,7 @@
 
 **Hans Schenker, with the help of OpenAI ChatGPT (GPT-6.2)** — 7 December 2026.
 
-**Design revision 0.2 · RxJS 7.8.2 · TypeScript Embedded DSL**
+**RIL-01 · version 0.2.1 · RxJS 7.8.2 target · TypeScript Embedded DSL**
 
 > Reuse the language. Define the reactive grammar. Construct the intention. Realize the computation. Verify the behavior.
 
@@ -29,9 +29,29 @@ flowchart TD
 
 TypeScript handles host syntax and static constraints. Our constructors create intention records when evaluated; our realization functions validate the model and reuse RxJS constructions. Dynamic data, operand ranges and actual behavior still need runtime checks or tests.
 
-## First vertical slice
+## RIL-01 — Implemented typed vocabulary
 
-Proposed API (not implemented):
+```ts
+import { source, value, lifetime } from './src/index.js';
+
+const numbers = [1, 2, 3, 4, 5, 6, 7];
+const double = (n: number) => n * 2;
+const production = source.array('numbers', numbers);
+const projection = value.project('double', double);
+const selection = lifetime.take(5);
+```
+
+Each constructor returns an immutable intention record and separate typed runtime bindings. Only the three individual constructors are implemented. All 10 topologies, 11 families, 55 strategies and 15 parameter categories are available as literal unions. A discriminated family/strategy union prevents illegal pairings. See [RIL-01](docs/RIL-01.md) for the scope and evidence.
+
+```sh
+npm install
+npm run check
+npm run example
+```
+
+## Future composed workflow
+
+Proposed composition and realization API (RIL-02 onward, not implemented):
 
 ```ts
 const numbers = [1, 2, 3, 4, 5, 6, 7];
@@ -60,8 +80,8 @@ RIM records the reactive meaning. Portable records keep symbolic references; the
 | Milestone | Result | State |
 | --- | --- | --- |
 | RIL-00 | Embedded DSL architecture | Established |
-| **RIL-01** | Typed Reactive Vocabulary | **Next session** |
-| RIL-02 | Typed Reactive Grammar | Planned |
+| RIL-01 | Typed Reactive Vocabulary | Implemented; local checks passed |
+| **RIL-02** | Typed Reactive Grammar | **Next milestone** |
 | RIL-03 | RIM Construction | Planned |
 | RIL-04 | RxJS Realization | Planned |
 | RIL-05 | Independent Verification | Planned |
@@ -111,6 +131,6 @@ Project-level attribution does not imply a ChatGPT GitHub account.
 
 ## Status
 
-This checkpoint records the Embedded DSL decision and revised roadmap. No implementation, dependency installation, RIM migration or runtime tests have been performed. The next implementation session is RIL-01, using functional, class-free TypeScript.
+RIL-01 implements and locally verifies the typed vocabulary and three intention constructors. It is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. No RxJS realization, composed workflow grammar or RIM schema migration is implemented. See [RIL-01 evidence](docs/RIL-01.md).
 
 **Vocabulary names. Grammar constructs. Semantics explains. Algebra composes. Verification validates.**
