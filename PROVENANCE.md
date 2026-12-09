@@ -18,3 +18,7 @@ The branch-head revisions were retrieved on 7 December 2026. Formal Way's docume
 ## RIL-01 registry reuse
 
 The literal identifiers in `src/vocabulary.ts` match all four arrays of the Construction Engine's [M01 canonical registry](https://github.com/hansschenker/rxjs-construction-engine/blob/1ef6b9ac78d4d1a1d969c4dfec9662870b248674/packages/semantic-vocabulary/src/canonical.ts). The registry itself identifies the pinned canonical Vocabulary revision above. A read-only comparison during authoring verified all identifiers in their original order. The local runtime tests check counts, uniqueness and family memberships. This is a pinned snapshot, not a second authoritative vocabulary. The extra source.adapt boundary policy is not a new canonical family.
+
+## RIL-03 model contract
+
+The canonical [RIM v0.2.0 linear-workflow profile](https://github.com/hansschenker/rxjs-rim/tree/70bef22a2fbfa2f6aba8565669f21e73be13f461) was established on 9 December 2026. RIL's `spec/linear-workflow.schema.json` and `examples/double-numbers.rim.json` are exact byte-for-byte snapshots of its schema and reference example. Their Git blob IDs are recorded in [RIL-03 evidence](docs/RIL-03.md). The older c510892 concurrency reference remains independently versioned and unchanged. The RIL semantic validator supplements the structural schema; it does not claim to validate arbitrary runtime value types.

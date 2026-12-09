@@ -2,6 +2,17 @@
 
 **Accepted direction, 7 December 2026.** The only construction language in scope is the TypeScript-hosted expression API. See [ROADMAP.md](ROADMAP.md).
 
+## RIM-centric architecture
+
+RIM is the semantic objective. RIL is the TypeScript-hosted construction infrastructure. The same portable RIM may eventually be constructed through other authoring paths; no automatic BDD translation or autonomous Agent is implemented here.
+
+Two complementary design principles connect our First Principles vocabulary to the construction language:
+
+- **Reactive Constructor Derivation:** Family → namespace; Strategy → constructor; Parameterization → arguments; Topology → structural contract.
+- **Reactive Semantic Encoding:** translate canonical Topology, Family, Strategy and Parameterization into TypeScript literal, generic, discriminated and constrained types. Encode legal composition using type-level computation.
+
+The catalogue contains 11 families and 55 strategies, but only the three initial individual constructors and linear composition are implemented. Future strategies may require distinct specialized constructors. Reuse established computational mechanisms; create the missing semantic mechanisms.
+
 ## Responsibilities
 
 | Layer | Responsibility | Foundation |
@@ -41,7 +52,7 @@ The first workflow combines a 0 → 1 source and two 1 → 1 transformations. Ex
 
 ## Reuse existing semantics
 
-Topology and Policy already has legal construction cases and an adapter compiler. Reuse through a reviewed typed bridge. Its dynamic API exposes unknown-valued results; adaptation must preserve RIL's type guarantees. RIM v0.1 covers the four concurrency cases; a versioned generalization or adapter is required.
+Topology and Policy already has legal construction cases and an adapter compiler. Reuse through a reviewed typed bridge. Its dynamic API exposes unknown-valued results; adaptation must preserve RIL's type guarantees for trusted authored workflows and keep imported results unknown unless independently validated. RIM v0.1 covers the four concurrency cases; RIL-03 implements a separate RIM v0.2 linear-workflow profile. General graph and higher-order integration are not yet implemented.
 
 Formal Way supplies scoped execution models and composition guidance, not a replacement runtime. Independent expectations and observed notifications, subscription lifetime, callback order and teardown provide behavioral evidence.
 
@@ -49,4 +60,4 @@ Formal Way supplies scoped execution models and composition guidance, not a repl
 
 The Embedded DSL is the sole direction. No separate textual syntax, tokenizer, parser, independent compiler, arbitrary user code evaluation or new RxJS runtime is planned. Business interpretation is independent of the deterministic construction path.
 
-RIL-01 implements three local typed constructors and operand checks. RIL-02 implements statically checked linear composition, ordered intention records and separate bindings. Versioned RIM integration, import validation, binding resolution and RxJS realization remain to be implemented. The Construction Engine is the current objective; an autonomous RxJS Agent is a future objective.
+RIL-01 implements three local typed constructors and operand checks. RIL-02 implements statically checked linear composition, ordered intention records and separate bindings. RIL-03 implements versioned portable RIM construction, import validation and binding resolution for the linear profile. RxJS realization and behavior verification remain to be implemented. The Construction Engine is the current objective; an autonomous RxJS Agent is a future objective.

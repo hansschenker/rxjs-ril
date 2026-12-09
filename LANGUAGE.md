@@ -16,7 +16,7 @@ const intention = workflow(
 );
 ```
 
-The array and projection are named runtime bindings. Construction yields an inspectable model rather than an already-connected stream. The individual constructors are implemented in RIL-01 and the workflow function in RIL-02. The realize function remains proposed.
+The array and projection are named runtime bindings. Construction yields an intention draft rather than an already-connected stream. The individual constructors are implemented in RIL-01 and workflow in RIL-02. RIL-03 constructs the validated, versioned model with `const rim = constructRim(intention);`. The realize function remains proposed.
 
 ## Vocabulary and grammar
 
@@ -49,10 +49,10 @@ Count is a nonnegative safe integer; zero completes without connecting upstream.
 
 ## Model and bindings
 
-Portable intention records store topology, strategy, parameters, dependencies and named binding references. Actual arrays and closures stay in the runtime environment. Do not serialize executable functions or infer binding identity from function names. Preserve available provenance without requiring BDD for direct TypeScript authoring.
+Portable RIM v0.2 linear-workflow records store topology, strategy, parameters, dependencies, node identity and named binding references. Actual arrays and closures stay in the runtime environment. `constructRim(workflow)` returns an `AuthoredRim<T>` preserving the inferred output type for trusted TypeScript-authored workflows. `parseRim(unknown)` validates the portable shape and semantic references; `loadRim(unknown, unknown)` additionally resolves the environment and returns `ImportedRim`, not a concrete output type. Repeated binding occurrences with identical operand identity are deduplicated; conflicting names, missing references, invalid dependencies and unsupported recipes are rejected. Do not serialize executable functions or infer binding identity from function names. Authoring provenance is metadata, not proof of types or authenticity.
 
 ## Realization
 
 Expected result: Observable<number> for the reference numeric workflow. Candidate: from(numbers).pipe(map(double), take(5)). Construction and realization do not invoke the projection or start a subscription in this initial profile. No implicit scheduling or sharing.
 
-The RIL-01 constructors and RIL-02 linear workflow grammar are implemented. General RIM construction and validation, binding resolution and RxJS realization remain future milestones. See [RIL-01](docs/RIL-01.md), [RIL-02](docs/RIL-02.md) and [ROADMAP.md](ROADMAP.md) for acceptance gates.
+The RIL-01 constructors, RIL-02 linear grammar and RIL-03 versioned linear RIM construction, validation and binding resolution are implemented. RxJS realization, behavior verification and the playground remain future milestones. See [RIL-03](docs/RIL-03.md) and [ROADMAP.md](ROADMAP.md) for acceptance gates.

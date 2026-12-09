@@ -2,7 +2,7 @@
 
 **Architecture decision accepted 7 December 2026 · Design revision 0.2 · RxJS 7.8.2**
 
-**Current checkpoint: RIL-02 implemented and locally verified. Next: RIL-03 — RIM Construction.**
+**9 December 2026 checkpoint: RIL-01, RIL-02 and RIL-03 implemented and locally verified. Next session: RIL-04 → RIL-05 → RIL-06.**
 
 RIL is a TypeScript Embedded Domain-Specific Language (eDSL). RIM is its inspectable semantic representation. Take TypeScript's existing language infrastructure as our foundation. Concentrate on the RxJS-related features: typed reactive vocabulary, legal composition, model construction, policy realization and behavior verification.
 
@@ -30,10 +30,10 @@ TypeScript type-checks and emits the source. Evaluating the JavaScript construct
 | RIL-00 | Choose architecture | TypeScript Embedded DSL | Established |
 | RIL-01 | Define typed reactive vocabulary | Literal types, discriminated unions, typed node constructors | Implemented; local checks passed |
 | RIL-02 | Define typed reactive grammar | Legal ordered composition and compatible ports | Implemented; local checks passed |
-| **RIL-03** | Construct RIM | Inspectable versioned model and runtime validation | **Next milestone** |
-| RIL-04 | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | Planned |
-| RIL-05 | Verify the vertical slice | Independent type, model, notification and lifetime tests | Planned |
-| RIL-06 | Make construction visible | Interactive RIL Playground and VitePress guide | Planned |
+| RIL-03 | Construct RIM | Inspectable versioned model and runtime validation | Implemented; local checks passed |
+| **RIL-04** | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | **Next session — first** |
+| RIL-05 | Verify the vertical slice | Independent type, model, notification and lifetime tests | Next session — second |
+| RIL-06 | Make construction visible | Interactive RIL Playground and VitePress guide | Next session — third |
 
 Each milestone has an acceptance gate. Testing starts with RIL-01; RIL-05 is integrated acceptance. Extend the language only after the initial slice is verified.
 
@@ -75,9 +75,9 @@ This is a schematic type relation, not standalone source syntax. Prefix retentio
 
 Construct inspectable data, not opaque operator functions. Retain node IDs, topology, family, strategy or boundary policy, parameters and ordered dependencies. Separate the portable intention core from runtime bindings. Named function references identify closures without serializing executable code or relying on inferred function names. Preserve available provenance; TypeScript-authored intentions do not require fabricated BDD clauses.
 
-The existing rxjs-rim v0.1 schema is concurrency-specific. Propose a versioned general intention core or adapter; preserve the four existing concurrency fixtures and trace obligations. Coordinate changes to that repository at this milestone.
+Implemented as the [RIM v0.2.0 linear-workflow profile](https://github.com/hansschenker/rxjs-rim/blob/70bef22a2fbfa2f6aba8565669f21e73be13f461/LINEAR-WORKFLOW.md). The v0.1 concurrency-specific schema, four reference cases, derivations and evidence are preserved. The profiles coexist; no universal schema migration is claimed. The versioned profile supports the initial source/projection/prefix slice.
 
-**Deliverables:** proposed `src/model.ts`, `src/validate.ts`, binding contract, versioned schema, example JSON.
+**Delivered:** `src/model.ts`, `src/validate.ts`, `constructRim`, `parseRim`, `loadRim`, binding resolution, pinned JSON Schema, portable example, type/runtime fixtures and [RIL-03 verification evidence](docs/RIL-03.md).
 
 **Acceptance:** DoubleNumbers yields three linked intentions and external description topology 0 → 1. Portable model round-trips through JSON without losing references. Reject invalid imported data, duplicate IDs, missing bindings, incompatible dependencies and unsupported recipes before realization. Validate binding declarations and required shapes; do not claim to prove arbitrary callback behavior.
 
@@ -111,7 +111,7 @@ Build a framework-free Vite/VitePress presentation around a structured expressio
 
 ## 8. Shared reference expression
 
-The three constructors and workflow composition are implemented. The realization call in the following example remains proposed until RIL-04:
+The three constructors, workflow composition and constructRim are implemented. The realization call in the following example remains proposed until RIL-04:
 
 ```ts
 const numbers = [1, 2, 3, 4, 5, 6, 7];
@@ -124,7 +124,8 @@ const intention = workflow(
   lifetime.take(5)
 );
 
-const numbers$ = realize(intention);
+const rim = constructRim(intention);
+const numbers$ = realize(rim);
 ```
 
 The binding-name arguments are proposed to make portable RIM inspectable. The signatures may be refined while retaining this meaning. Candidate realization: from(numbers).pipe(map(double), take(5)). Connection is separate.

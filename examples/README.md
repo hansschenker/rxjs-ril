@@ -1,8 +1,8 @@
 # First reference expression — DoubleNumbers
 
-## RIL-02 — Actual composed workflow
+## RIL-03 — Actual portable RIM
 
-Run `npm run example` to print the ordered workflow from [double-numbers.ts](double-numbers.ts). The portable records can be serialized independently of their runtime bindings.
+Run `npm run example` to print the validated versioned model from [double-numbers.ts](double-numbers.ts). The output matches [double-numbers.rim.json](double-numbers.rim.json). The portable model can be serialized independently of its runtime bindings.
 
 ## Composed Embedded RIL (implemented API)
 
@@ -18,9 +18,9 @@ const intention = workflow(
 );
 ```
 
-The individual constructors and `workflow` are implemented. The explicit names identify bindings. Construction yields an ordered typed intention draft; future realization will yield an Observable description. Subscription is separate. See [RIL-02](../docs/RIL-02.md) for verification.
+The individual constructors and `workflow` are implemented. The explicit names identify bindings. `const rim = constructRim(intention);` creates the validated RIM v0.2 model and resolved runtime environment. Future realization will yield an Observable description. Subscription is separate. See [RIL-03](../docs/RIL-03.md) for verification.
 
-## Derived intention core (proposed)
+## Derived intention core (implemented)
 
 ```text
 source       0 → 1 | source.adapt | binding=numbers
@@ -28,7 +28,7 @@ projection   1 → 1 | VAL.Project  | fn=double
 prefix       1 → 1 | LIF.Take     | n=5, head
 ```
 
-Dependencies: source → projection → prefix. Overall description topology: 0 → 1. The existing concurrency-specific RIM schema must be generalized or adapted at RIL-03.
+Dependencies: n1 (source) → n2 (projection) → n3 (prefix). Overall description topology: 0 → 1. The RIM v0.2 linear-workflow profile represents these dependencies explicitly, while the existing v0.1 concurrency profile remains unchanged.
 
 ## Candidate native realization
 
