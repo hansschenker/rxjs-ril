@@ -1,6 +1,6 @@
 {
   "name": "rxjs-ril",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,9 +11,14 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "npm run build && node --test tests/*.test.mjs",
     "check": "npm run typecheck && npm test",
-    "example": "npm run build && node dist/examples/double-numbers.js"
+    "example": "npm run build && node dist/examples/double-numbers.js",
+    "example:realize": "npm run build && node dist/examples/realize-double-numbers.js"
   },
   "devDependencies": {
     "typescript": "5.8.3"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2",
+    "rxjs-topology-policy": "git+https://github.com/hansschenker/rxjs-topology-policy.git#ee19e524babefb0451f79b04ab3c65cea3c84c42"
   }
 }

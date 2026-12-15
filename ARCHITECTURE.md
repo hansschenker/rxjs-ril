@@ -52,7 +52,7 @@ The first workflow combines a 0 → 1 source and two 1 → 1 transformations. Ex
 
 ## Reuse existing semantics
 
-Topology and Policy already has legal construction cases and an adapter compiler. Reuse through a reviewed typed bridge. Its dynamic API exposes unknown-valued results; adaptation must preserve RIL's type guarantees for trusted authored workflows and keep imported results unknown unless independently validated. RIM v0.1 covers the four concurrency cases; RIL-03 implements a separate RIM v0.2 linear-workflow profile. General graph and higher-order integration are not yet implemented.
+Topology and Policy already has legal construction cases and an adapter compiler. RIL-04 reuses its pinned dynamic API through a checked bridge. Adapter kind and case IDs are validated; the authored type is inherited only from the checked RIL chain, while imported output remains unknown. Describe the plan without executable values and compile only against the validated binding environment. RIM v0.1 covers the four concurrency cases; RIL-03 implements a separate RIM v0.2 linear-workflow profile. General graph and higher-order integration are not yet implemented.
 
 Formal Way supplies scoped execution models and composition guidance, not a replacement runtime. Independent expectations and observed notifications, subscription lifetime, callback order and teardown provide behavioral evidence.
 
@@ -60,4 +60,4 @@ Formal Way supplies scoped execution models and composition guidance, not a repl
 
 The Embedded DSL is the sole direction. No separate textual syntax, tokenizer, parser, independent compiler, arbitrary user code evaluation or new RxJS runtime is planned. Business interpretation is independent of the deterministic construction path.
 
-RIL-01 implements three local typed constructors and operand checks. RIL-02 implements statically checked linear composition, ordered intention records and separate bindings. RIL-03 implements versioned portable RIM construction, import validation and binding resolution for the linear profile. RxJS realization and behavior verification remain to be implemented. The Construction Engine is the current objective; an autonomous RxJS Agent is a future objective.
+RIL-01 implements three local typed constructors and operand checks. RIL-02 implements statically checked linear composition, ordered intention records and separate bindings. RIL-03 implements versioned portable RIM construction, import validation and binding resolution for the linear profile. RIL-04 implements lazy native RxJS realization for the linear profile. Integrated independent verification and the playground remain to be implemented. The Construction Engine is the current objective; an autonomous RxJS Agent is a future objective.

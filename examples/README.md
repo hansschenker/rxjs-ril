@@ -18,7 +18,7 @@ const intention = workflow(
 );
 ```
 
-The individual constructors and `workflow` are implemented. The explicit names identify bindings. `const rim = constructRim(intention);` creates the validated RIM v0.2 model and resolved runtime environment. Future realization will yield an Observable description. Subscription is separate. See [RIL-03](../docs/RIL-03.md) for verification.
+The individual constructors and `workflow` are implemented. The explicit names identify bindings. `const rim = constructRim(intention);` creates the validated RIM v0.2 model and resolved runtime environment. `realize(rim)` now yields a lazy Observable description. Subscription is separate. See [RIL-03](../docs/RIL-03.md) for verification.
 
 ## Derived intention core (implemented)
 
@@ -30,7 +30,7 @@ prefix       1 → 1 | LIF.Take     | n=5, head
 
 Dependencies: n1 (source) → n2 (projection) → n3 (prefix). Overall description topology: 0 → 1. The RIM v0.2 linear-workflow profile represents these dependencies explicitly, while the existing v0.1 concurrency profile remains unchanged.
 
-## Candidate native realization
+## Native realization
 
 ```ts
 import { from, map, take } from 'rxjs';
@@ -41,7 +41,7 @@ const numbers$ = from(numbers).pipe(
 );
 ```
 
-This hand-written reference has not been generated or executed by RIL. No additional scheduler, sharing or consumer is introduced.
+RIL-04 realizes these native operations through the pinned policy compiler. Run `npm run example:realize` to inspect and connect the actual reference. No additional scheduler, sharing or consumer is introduced.
 
 ## Independent acceptance obligations
 
@@ -54,7 +54,7 @@ This hand-written reference has not been generated or executed by RIL. No additi
 | No connection | [1,2,3] | No notifications | No source iteration or projection |
 | Independent connections | [1,2,3,4,5,6] | [2,4,6,8,10] per unchanged input | Independent subscriptions |
 
-Use an instrumented source or array-access observation to establish early release. Matching output arrays alone does not prove cancellation. Exercise errors, cancellation, projection failures and take(0) in the verification stage. All obligations are **not run** at this checkpoint.
+Use an instrumented source or array-access observation to establish early release. Matching output arrays alone does not prove cancellation. Exercise errors, cancellation, projection failures and take(0) in the verification stage. RIL-04 integration tests exercised the reference, empty/short inputs, independent connections, zero count, early release, errors and cancellation. RIL-05 will extend this to integrated independent verification, including signed values and broader generated traces.
 
 ## Zero-count reference
 

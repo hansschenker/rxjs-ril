@@ -4,7 +4,7 @@
 
 **Hans Schenker, with the help of OpenAI ChatGPT (GPT-6.2)** — 7 December 2026.
 
-**RIL-03 · version 0.2.3 · RIM v0.2.0 linear-workflow profile · RxJS 7.8.2 target**
+**RIL-04 · version 0.2.4 · RIM v0.2.0 linear-workflow profile · RxJS 7.8.2 target**
 
 > Reuse the language. Define the reactive grammar. Construct the intention. Realize the computation. Verify the behavior.
 
@@ -27,7 +27,7 @@ flowchart TD
   G --> H["Independent behavioral verification"]
 ```
 
-TypeScript handles host syntax and static constraints. The RIL constructors create intentions; constructRim builds and validates a portable RIM and resolves its runtime bindings. Future realization functions will reuse native RxJS constructions. Actual behavior must still be verified independently.
+TypeScript handles host syntax and static constraints. The RIL constructors create intentions; constructRim builds and validates a portable RIM and resolves its runtime bindings. RIL-04 realizes accepted linear models through the pinned Topology and Policy compiler. Actual behavior must still be verified independently.
 
 ## RIL-01 — Implemented typed vocabulary
 
@@ -71,7 +71,7 @@ const intention = workflow(
 | Projection | 1 → 1 | VAL.Project | map(double) |
 | Prefix | 1 → 1 | LIF.Take | take(5) |
 
-The inferred type is Workflow<number>. The ordered intention records and runtime bindings are separate. The candidate operators above illustrate future realization, not an executed Observable. The linear grammar accepts exactly one source and a statically known finite tuple of compatible transformations. See [RIL-02](docs/RIL-02.md) for type constraints, evidence and limits.
+The inferred type is Workflow<number>. The ordered intention records and runtime bindings are separate. The operators above are realized by RIL-04 through the pinned compiler, without starting a subscription. The linear grammar accepts exactly one source and a statically known finite tuple of compatible transformations. See [RIL-02](docs/RIL-02.md) for type constraints, evidence and limits.
 
 ## RIL-03 — Implemented Reactive Intention Model
 
@@ -95,6 +95,21 @@ RIM v0.2.0 records a linear workflow with explicit node identities, dependencies
 
 The previous RIM v0.1 concurrency reference profile remains unchanged. The profiles coexist; v0.2 is not yet a general graph or higher-order workflow model.
 
+## RIL-04 — Implemented RxJS realization
+
+```ts
+const plan = describeRealization(rim);
+// Inspect the case IDs, node dependencies, recipe and symbolic bindings.
+const numbers$ = realize(rim); // Observable<number>, not connected
+numbers$.subscribe(console.log); // 2, 4, 6, 8, 10; then complete
+
+const imported$ = realize(imported); // Observable<unknown>
+```
+
+Three verified mappings reuse `describePolicy` and `compileRecipe` from the pinned Topology and Policy package (RxJS 7.8.2). The plan contains no runtime values or functions. The adapter kind and case identity are checked before composition. Constructor-produced workflow and RIM identities preserve the authored type witness; a portable document is loaded explicitly and never regains a static output type. See [RIL-04](docs/RIL-04.md) for the integration contract, evidence and installation limitation.
+
+Run `npm run example:realize` to inspect and connect the reference workflow.
+
 ## Roadmap
 
 | Milestone | Result | State |
@@ -103,15 +118,15 @@ The previous RIM v0.1 concurrency reference profile remains unchanged. The profi
 | RIL-01 | Typed Reactive Vocabulary | Implemented; local checks passed |
 | RIL-02 | Typed Reactive Grammar | Implemented; local checks passed |
 | RIL-03 | RIM Construction | Implemented; local checks passed |
-| **RIL-04** | RxJS Realization | **Next session — first** |
-| RIL-05 | Independent Verification | Next session — second |
-| RIL-06 | RIL Playground | Next session — third |
+| RIL-04 | RxJS Realization | Implemented; local checks passed |
+| **RIL-05** | Independent Verification | **Next** |
+| RIL-06 | RIL Playground | After RIL-05 |
 
 See [ROADMAP.md](ROADMAP.md) for deliverables and acceptance gates.
 
 ## Reuse established research
 
-Reuse canonical vocabulary, RIM, the Topology and Policy adapter compiler and Formal Way's scoped semantics. RIL-03 implements a separate linear RIM v0.2 profile. The dynamic policy compiler's unknown-valued interface still requires a reviewed typed realization bridge in RIL-04.
+Reuse canonical vocabulary, RIM, the Topology and Policy adapter compiler and Formal Way's scoped semantics. RIL-03 implements a separate linear RIM v0.2 profile. RIL-04 provides the narrow checked bridge from authored RIM to the dynamic policy compiler; imported output remains unknown.
 
 Business BDD is useful for independently reviewed expectations, but is not a required construction step.
 
@@ -151,6 +166,6 @@ Project-level attribution does not imply a ChatGPT GitHub account.
 
 ## Status
 
-RIL-01 through RIL-03 establish and locally verify the construction foundation: typed vocabulary, typed linear grammar, and validated portable RIM with a resolved binding environment. RIL is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. Native RxJS realization, independent behavior verification and the playground remain next-session milestones. See [RIL-03 evidence](docs/RIL-03.md).
+RIL-01 through RIL-04 establish and locally verify the initial construction path: typed vocabulary, typed linear grammar, validated portable RIM with resolved bindings, and native RxJS realization. RIL is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. Independent integrated verification (RIL-05) and the playground (RIL-06) remain the next milestones. See [RIL-04 evidence](docs/RIL-04.md).
 
 **Vocabulary names. Grammar constructs. Semantics explains. Algebra composes. Verification validates.**

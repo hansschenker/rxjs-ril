@@ -2,7 +2,7 @@
 
 **Architecture decision accepted 7 December 2026 · Design revision 0.2 · RxJS 7.8.2**
 
-**9 December 2026 checkpoint: RIL-01, RIL-02 and RIL-03 implemented and locally verified. Next session: RIL-04 → RIL-05 → RIL-06.**
+**15 December 2026 checkpoint: RIL-01 through RIL-04 implemented and locally verified. Next: RIL-05 → RIL-06.**
 
 RIL is a TypeScript Embedded Domain-Specific Language (eDSL). RIM is its inspectable semantic representation. Take TypeScript's existing language infrastructure as our foundation. Concentrate on the RxJS-related features: typed reactive vocabulary, legal composition, model construction, policy realization and behavior verification.
 
@@ -31,9 +31,9 @@ TypeScript type-checks and emits the source. Evaluating the JavaScript construct
 | RIL-01 | Define typed reactive vocabulary | Literal types, discriminated unions, typed node constructors | Implemented; local checks passed |
 | RIL-02 | Define typed reactive grammar | Legal ordered composition and compatible ports | Implemented; local checks passed |
 | RIL-03 | Construct RIM | Inspectable versioned model and runtime validation | Implemented; local checks passed |
-| **RIL-04** | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | **Next session — first** |
-| RIL-05 | Verify the vertical slice | Independent type, model, notification and lifetime tests | Next session — second |
-| RIL-06 | Make construction visible | Interactive RIL Playground and VitePress guide | Next session — third |
+| RIL-04 | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | Implemented; local checks passed |
+| **RIL-05** | Verify the vertical slice | Independent type, model, notification and lifetime tests | **Next** |
+| RIL-06 | Make construction visible | Interactive RIL Playground and VitePress guide | After RIL-05 |
 
 Each milestone has an acceptance gate. Testing starts with RIL-01; RIL-05 is integrated acceptance. Extend the language only after the initial slice is verified.
 
@@ -83,7 +83,7 @@ Implemented as the [RIM v0.2.0 linear-workflow profile](https://github.com/hanss
 
 ## 5. RIL-04 — RxJS Realization
 
-Reuse the existing [Topology and Policy implementation](https://github.com/hansschenker/rxjs-topology-policy/blob/ee19e524babefb0451f79b04ab3c65cea3c84c42/IMPLEMENTATION.md). Its describePolicy / compileRecipe API handles symbolic recipes and bindings.
+Implemented in [src/realize.ts](src/realize.ts); see [RIL-04 evidence](docs/RIL-04.md). Reuse the existing [Topology and Policy implementation](https://github.com/hansschenker/rxjs-topology-policy/blob/ee19e524babefb0451f79b04ab3c65cea3c84c42/IMPLEMENTATION.md). Its describePolicy / compileRecipe API handles symbolic recipes and bindings.
 
 | RIM intention | Pinned grammar case | Native candidate |
 | --- | --- | --- |
@@ -91,9 +91,9 @@ Reuse the existing [Topology and Policy implementation](https://github.com/hanss
 | VAL.Project | project/form=function | map |
 | LIF.Take, head | gate/direction=take/position=head | take |
 
-The dynamic compiler exposes unknown-valued results. Review and implement a typed bridge that checks recipe kind and maintains the relationship between declared ports, bindings and selected adapter. Do not silently cast arbitrary dynamic recipes to trusted typed outputs. Prefer the smallest reuse boundary; if reuse is blocked, document the reason and review a narrow native-operator fallback rather than duplicate the policy compiler.
+The dynamic compiler exposes unknown-valued results. The implemented typed bridge checks recipe kind and case identity and maintains the relationship between declared ports, bindings and selected adapter. Do not silently cast arbitrary dynamic recipes to trusted typed outputs. Prefer the smallest reuse boundary; if reuse is blocked, document the reason and review a narrow native-operator fallback rather than duplicate the policy compiler.
 
-**Deliverables:** proposed `src/realize.ts`, adapter contract, integration tests against RxJS 7.8.2.
+**Delivered:** `src/realize.ts`, inspectable symbolic plan, checked adapter bridge, local identity guards, static and runtime integration tests against RxJS 7.8.2.
 
 **Acceptance:** realize the reference intention as Observable<number>. Preserve selected order, source semantics, take(0), synchronous delivery and independent execution. Do not invoke the projection or subscribe during realization. General TypeScript source-code emission is unnecessary.
 
@@ -111,7 +111,7 @@ Build a framework-free Vite/VitePress presentation around a structured expressio
 
 ## 8. Shared reference expression
 
-The three constructors, workflow composition and constructRim are implemented. The realization call in the following example remains proposed until RIL-04:
+The constructors, workflow composition, constructRim and realize are implemented:
 
 ```ts
 const numbers = [1, 2, 3, 4, 5, 6, 7];
@@ -128,7 +128,7 @@ const rim = constructRim(intention);
 const numbers$ = realize(rim);
 ```
 
-The binding-name arguments are proposed to make portable RIM inspectable. The signatures may be refined while retaining this meaning. Candidate realization: from(numbers).pipe(map(double), take(5)). Connection is separate.
+The binding-name arguments make portable RIM inspectable. Native realization: from(numbers).pipe(map(double), take(5)). Connection is separate.
 
 ## 9. Scope discipline
 

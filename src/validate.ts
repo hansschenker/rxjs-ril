@@ -1,5 +1,6 @@
 import type { BindingRef, Intention } from "./constructors.js";
 import type { Workflow } from "./grammar.js";
+import { isAuthoredWorkflow } from "./grammar.js";
 import type { AuthoredRim, ImportedRim, RimModel, RimNode, BindingDeclaration, RuntimeBinding, BindingEnvironment } from "./model.js";
 import { bindingFor, draftModel, rimVersion } from "./model.js";
 import { vocabularySource } from "./vocabulary.js";
@@ -136,8 +137,17 @@ export const loadRim = (raw: unknown, bindings: unknown): ImportedRim => {
   return Object.freeze({ origin: "imported", model, bindings: resolve(model, bindings) });
 };
 
+const authoredRims = new WeakSet<object>();
+export const isAuthoredRim = (value: unknown): boolean =>
+  typeof value === "object" && value !== null && authoredRims.has(value);
+
 export const constructRim = <T>(workflow: Workflow<T>): AuthoredRim<T> => {
   if (workflow?.kind !== "linear-workflow" || workflow.topology !== "0 → 1") return fail("workflow", "expected RIL linear workflow");
+  if (!isAuthoredWorkflow(workflow)) return fail("workflow", "expected constructor-produced workflow");
   const model = parseRim(draftModel(workflow));
-  return Object.freeze({ origin: "typed-workflow", model, bindings: resolve(model, workflow.bindings) });
+  const result = Object.freeze({ origin: "typed-workflow", model, bindings: resolve(model, workflow.bindings) });
+  // Authored output originates in the statically checked RIL chain. No type
+  // witness is serialized or minted for imported data.
+  authoredRims.add(result);
+  return result as AuthoredRim<T>;
 };

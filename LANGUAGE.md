@@ -16,7 +16,7 @@ const intention = workflow(
 );
 ```
 
-The array and projection are named runtime bindings. Construction yields an intention draft rather than an already-connected stream. The individual constructors are implemented in RIL-01 and workflow in RIL-02. RIL-03 constructs the validated, versioned model with `const rim = constructRim(intention);`. The realize function remains proposed.
+The array and projection are named runtime bindings. Construction yields an intention draft rather than an already-connected stream. The individual constructors are implemented in RIL-01 and workflow in RIL-02. RIL-03 constructs the validated, versioned model with `const rim = constructRim(intention);`. RIL-04 provides `describeRealization(rim)` and `realize(rim)`; both are lazy.
 
 ## Vocabulary and grammar
 
@@ -53,6 +53,6 @@ Portable RIM v0.2 linear-workflow records store topology, strategy, parameters, 
 
 ## Realization
 
-Expected result: Observable<number> for the reference numeric workflow. Candidate: from(numbers).pipe(map(double), take(5)). Construction and realization do not invoke the projection or start a subscription in this initial profile. No implicit scheduling or sharing.
+Implemented result: Observable<number> for the typed reference numeric workflow. Native realization: from(numbers).pipe(map(double), take(5)). Imported models realize as Observable<unknown>. Construction and realization do not invoke the projection or start a subscription in this initial profile. No implicit scheduling or sharing.
 
-The RIL-01 constructors, RIL-02 linear grammar and RIL-03 versioned linear RIM construction, validation and binding resolution are implemented. RxJS realization, behavior verification and the playground remain future milestones. See [RIL-03](docs/RIL-03.md) and [ROADMAP.md](ROADMAP.md) for acceptance gates.
+RIL-01 through RIL-04 are implemented. Constructor-produced objects carry local identity and opaque compile-time witnesses; a cloned or forged typed envelope is rejected, and portable data must use the import boundary. Integrated independent verification and the playground remain future milestones. See [RIL-04](docs/RIL-04.md) and [ROADMAP.md](ROADMAP.md) for acceptance gates.
