@@ -4,7 +4,7 @@
 
 **Hans Schenker, with the help of OpenAI ChatGPT (GPT-6.2)** — 7 December 2026.
 
-**RIL-04 · version 0.2.4 · RIM v0.2.0 linear-workflow profile · RxJS 7.8.2 target**
+**RIL-05 · version 0.2.5 · RIM v0.2.0 linear-workflow profile · RxJS 7.8.2 target**
 
 > Reuse the language. Define the reactive grammar. Construct the intention. Realize the computation. Verify the behavior.
 
@@ -27,7 +27,7 @@ flowchart TD
   G --> H["Independent behavioral verification"]
 ```
 
-TypeScript handles host syntax and static constraints. The RIL constructors create intentions; constructRim builds and validates a portable RIM and resolves its runtime bindings. RIL-04 realizes accepted linear models through the pinned Topology and Policy compiler. Actual behavior must still be verified independently.
+TypeScript handles host syntax and static constraints. The RIL constructors create intentions; constructRim builds and validates a portable RIM and resolves its runtime bindings. RIL-04 realizes accepted linear models through the pinned Topology and Policy compiler. RIL-05 compares independently specified behavior with observed native execution for the initial linear profile.
 
 ## RIL-01 — Implemented typed vocabulary
 
@@ -110,6 +110,16 @@ Three verified mappings reuse `describePolicy` and `compileRecipe` from the pinn
 
 Run `npm run example:realize` to inspect and connect the reference workflow.
 
+## RIL-05 — Implemented independent verification
+
+The test-only reference model predicts complete ordered traces independently of the RIM and adapter compiler. The actual observer connects the native Observable and captures array reads, projections, next/error/complete, cancellation and closed status. Authored and imported paths are both exercised twice per generated scenario. Two exact Formal Way trace snapshots cross-check the local semantics.
+
+- `npm run check` — strict types and all 39 runtime tests, including the seeded property.
+- `npm run verify` — ten integrated independent verification tests.
+- `RIL_SEED=20261216 RIL_RUNS=2000 npm run verify` — alternate reproducible local run.
+
+See [RIL-05 architecture, acceptance criteria and evidence](docs/RIL-05.md). The initial local runs compared 12,000 generated native connections across two seeds. A deliberate wrong-quota candidate was detected, minimized and replayed. This is bounded evidence, not a general behavioral proof.
+
 ## Roadmap
 
 | Milestone | Result | State |
@@ -119,8 +129,8 @@ Run `npm run example:realize` to inspect and connect the reference workflow.
 | RIL-02 | Typed Reactive Grammar | Implemented; local checks passed |
 | RIL-03 | RIM Construction | Implemented; local checks passed |
 | RIL-04 | RxJS Realization | Implemented; local checks passed |
-| **RIL-05** | Independent Verification | **Next** |
-| RIL-06 | RIL Playground | After RIL-05 |
+| RIL-05 | Independent Verification | Implemented; local checks passed |
+| **RIL-06** | RIL Playground | **Next** |
 
 See [ROADMAP.md](ROADMAP.md) for deliverables and acceptance gates.
 
@@ -160,12 +170,12 @@ See [FORMAL-WAY-INTEGRATION.md](FORMAL-WAY-INTEGRATION.md).
 ## Contributors
 
 - **Hans Schenker** — original Agent vision, RxJS First Principles, business scenarios, language direction and research decisions.
-- **OpenAI ChatGPT (GPT-6.2)** — AI-assisted architecture, typed language proposal, Formal Way integration, constraints, roadmap and verification design.
+- **OpenAI ChatGPT (GPT-6.2)** — AI-assisted architecture, typed language implementation, checked realization bridge, Formal Way integration, constraints, roadmap and independent verification implementation.
 
 Project-level attribution does not imply a ChatGPT GitHub account.
 
 ## Status
 
-RIL-01 through RIL-04 establish and locally verify the initial construction path: typed vocabulary, typed linear grammar, validated portable RIM with resolved bindings, and native RxJS realization. RIL is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. Independent integrated verification (RIL-05) and the playground (RIL-06) remain the next milestones. See [RIL-04 evidence](docs/RIL-04.md).
+RIL-01 through RIL-05 establish and locally verify the initial construction path: typed vocabulary, typed linear grammar, validated portable RIM with resolved bindings, native RxJS realization and independent behavioral acceptance. RIL is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. The next milestone is RIL-06 (playground). See [RIL-05 evidence](docs/RIL-05.md).
 
 **Vocabulary names. Grammar constructs. Semantics explains. Algebra composes. Verification validates.**

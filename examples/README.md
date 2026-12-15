@@ -54,7 +54,7 @@ RIL-04 realizes these native operations through the pinned policy compiler. Run 
 | No connection | [1,2,3] | No notifications | No source iteration or projection |
 | Independent connections | [1,2,3,4,5,6] | [2,4,6,8,10] per unchanged input | Independent subscriptions |
 
-Use an instrumented source or array-access observation to establish early release. Matching output arrays alone does not prove cancellation. Exercise errors, cancellation, projection failures and take(0) in the verification stage. RIL-04 integration tests exercised the reference, empty/short inputs, independent connections, zero count, early release, errors and cancellation. RIL-05 will extend this to integrated independent verification, including signed values and broader generated traces.
+Use an instrumented source or array-access observation to establish early release. Matching output arrays alone does not prove cancellation. Exercise errors, cancellation, projection failures and take(0) in the verification stage. RIL-04 integration tests exercised the reference, empty/short inputs, independent connections, zero count, early release, errors and cancellation. RIL-05 extends this to integrated independent verification, including signed values, ordered resource/notification evidence, and broader generated traces. See [RIL-05](../docs/RIL-05.md).
 
 ## Zero-count reference
 

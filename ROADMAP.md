@@ -2,7 +2,7 @@
 
 **Architecture decision accepted 7 December 2026 · Design revision 0.2 · RxJS 7.8.2**
 
-**15 December 2026 checkpoint: RIL-01 through RIL-04 implemented and locally verified. Next: RIL-05 → RIL-06.**
+**15 December 2026 checkpoint: RIL-01 through RIL-05 implemented and locally verified. Next: RIL-06.**
 
 RIL is a TypeScript Embedded Domain-Specific Language (eDSL). RIM is its inspectable semantic representation. Take TypeScript's existing language infrastructure as our foundation. Concentrate on the RxJS-related features: typed reactive vocabulary, legal composition, model construction, policy realization and behavior verification.
 
@@ -32,8 +32,8 @@ TypeScript type-checks and emits the source. Evaluating the JavaScript construct
 | RIL-02 | Define typed reactive grammar | Legal ordered composition and compatible ports | Implemented; local checks passed |
 | RIL-03 | Construct RIM | Inspectable versioned model and runtime validation | Implemented; local checks passed |
 | RIL-04 | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | Implemented; local checks passed |
-| **RIL-05** | Verify the vertical slice | Independent type, model, notification and lifetime tests | **Next** |
-| RIL-06 | Make construction visible | Interactive RIL Playground and VitePress guide | After RIL-05 |
+| RIL-05 | Verify the vertical slice | Independent type, model, notification and lifetime tests | Implemented; local checks passed |
+| **RIL-06** | Make construction visible | Interactive RIL Playground and VitePress guide | **Next** |
 
 Each milestone has an acceptance gate. Testing starts with RIL-01; RIL-05 is integrated acceptance. Extend the language only after the initial slice is verified.
 
@@ -99,9 +99,11 @@ The dynamic compiler exposes unknown-valued results. The implemented typed bridg
 
 ## 6. RIL-05 — Independent Verification
 
-Apply the adopted [Formal Way decisions](FORMAL-WAY-INTEGRATION.md). Derive expectations independently of the adapter. Verify static types, model data and actual RxJS observations separately. Use fast-check for arrays, counts and bounded chains; use TestScheduler or instrumented sources for lifetime checks. Record seeds, counterexamples and scope.
+Implemented; see [RIL-05 architecture and evidence](docs/RIL-05.md). Applied the adopted [Formal Way decisions](FORMAL-WAY-INTEGRATION.md). Derive expectations independently of the adapter. Verify static types, model data and actual RxJS observations separately. Use fast-check for arrays, counts and bounded chains; use TestScheduler or instrumented sources for lifetime checks. Record seeds, counterexamples and scope.
 
 **Acceptance:** DoubleNumbers emits [2,4,6,8,10] and completes for [1,2,3,4,5,6,7]. Empty and short inputs complete correctly. Verify take(0) without source subscription, early upstream release, downstream cancellation without synthetic completion, projection failure and independent subscriptions. Observe callback and subscription counts, not only output arrays. Run strict type checks and runtime/property tests together in CI. Reuse scoped Formal Way models when supported; report gaps, not universal verification.
+
+**Delivered:** independent finite reference and observation harness, deterministic acceptance, pinned Formal Way witnesses, seeded fast-check traces and negative-control replay, virtual-time connection checks. Local results: 39 runtime tests plus strict types; 12,000 generated native connections over two seeds. No new production model or adapter.
 
 ## 7. RIL-06 — RIL Playground
 

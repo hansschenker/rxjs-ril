@@ -26,3 +26,7 @@ The canonical [RIM v0.2.0 linear-workflow profile](https://github.com/hansschenk
 ## RIL-04 realization contract
 
 The pinned [Topology and Policy compiler](https://github.com/hansschenker/rxjs-topology-policy/tree/ee19e524babefb0451f79b04ab3c65cea3c84c42) v0.6.0 and RxJS 7.8.2 are the only realization dependencies. `package.json` pins the repository commit and native RxJS version. Local checks used the exact runtime and declaration files materialized at the pinned revision; see [RIL-04](docs/RIL-04.md) for blob evidence and the Git-install verification limitation. No second compiler or new vocabulary was created.
+
+## RIL-05 behavioral verification
+
+The independent reference uses the named map/take rules at the pinned Formal Way revision and reuses two byte-matched generated trace snapshots ([blob evidence](docs/RIL-05.md)). They are external regression witnesses. The finite reference and separate observation harness belong to RIL's test suite, not to the canonical Formal Way runtime. This milestone adds only test dependencies: fast-check 3.23.2 with pure-rand 6.1.0 pinned for reproducibility.
