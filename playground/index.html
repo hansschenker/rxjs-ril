@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f2">
+  <title>RIL Playground — RxJS from First Principles</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">Rλ</span><div><strong>RxJS from First Principles</strong><small>Reactive Intention Language / RIL-06</small></div></div>
+    <div class="header-version"><span>RIL 0.2.6</span><span class="pill">RxJS 7.8.2</span></div>
+  </header>
+  <main>
+    <div class="intro"><div><h1>From intention to<br class="desktop-break"> verified computation.</h1><p>Construct a workflow, inspect its semantic model, then connect to native RxJS and compare behavior with an independent reference.</p></div>
+      <div class="intro-note"><span class="indicator"></span><div><strong>Verified linear profile</strong><small>Array source · projection · prefix retention</small></div></div>
+    </div>
+    <div class="workspace">
+      <section class="panel builder" aria-labelledby="builder-title">
+        <div class="panel-heading"><div><h2 id="builder-title">Intention builder</h2><p>What should the workflow do?</p></div></div>
+        <label for="preset">Scenario</label>
+        <select id="preset">
+          <option value="double">DoubleNumbers</option>
+          <option value="zero">Zero prefix</option>
+          <option value="projectionError">Projection failure</option>
+          <option value="sourceError">Source failure</option>
+          <option value="cancel">Consumer cancellation</option>
+          <option value="sourceOnly">Source only</option>
+          <option value="custom">Custom intention</option>
+        </select>
+        <label for="source">Source values <small>0–16 integers · −10…10</small></label>
+        <textarea id="source" rows="2" spellcheck="false" aria-describedby="source-hint">[1, 2, 3, 4, 5, 6, 7]</textarea>
+        <p id="source-hint" class="hint">JSON array; use [] for an empty source.</p>
+        <div class="stages-heading"><h3>Transformations</h3><span id="stage-count">2 / 7</span></div>
+        <div id="stages" class="stages"></div>
+        <button id="add-stage" type="button" class="button secondary add">+ Add transformation</button>
+        <details class="advanced" id="test-controls">
+          <summary>Connection &amp; fault controls</summary>
+          <label for="mode">Representation path</label>
+          <select id="mode"><option value="authored">Typed RIL → authored RIM</option><option value="imported">JSON round-trip → imported RIM</option></select>
+          <label for="source-error">Throw on source read at index <small>optional, zero-based</small></label>
+          <input id="source-error" type="text" inputmode="numeric" placeholder="None">
+          <label for="cancel-after">Cancel after next # <small>optional, 1–17</small></label>
+          <input id="cancel-after" type="text" inputmode="numeric" placeholder="None">
+          <p class="hint">Fault and cancellation controls instrument the connection; they do not change the portable RIM.</p>
+        </details>
+        <div id="diagnostic" class="diagnostic" role="status" aria-live="polite"></div>
+        <button id="connect" class="button primary" type="button">Connect &amp; verify <span aria-hidden="true">→</span></button>
+        <p id="connection-status" class="hint connection-status" role="status" aria-live="polite">Not connected · no execution</p>
+      </section>
+      <div class="results-column">
+        <section class="panel pipeline" aria-labelledby="pipeline-title">
+          <div class="panel-heading"><div><h2 id="pipeline-title">Reactive construction</h2><p>Topology and selected native operations</p></div></div>
+          <div id="pipeline" class="pipeline-nodes" aria-label="Selected realization stages"></div>
+          <div class="pipeline-meta"><span>Topology <strong>0 → 1</strong></span><span>Time <strong>Synchronous</strong></span><span>Sharing <strong>Independent</strong></span><span>Connection <strong>Explicit</strong></span></div>
+          <div class="inspector-head">
+            <div class="tabs" role="tablist" aria-label="Construction representations">
+              <button id="tab-ril" role="tab" aria-selected="true" aria-controls="pane-ril" type="button">RIL expression</button>
+              <button id="tab-rim" role="tab" aria-selected="false" aria-controls="pane-rim" type="button" tabindex="-1">RIM JSON</button>
+              <button id="tab-plan" role="tab" aria-selected="false" aria-controls="pane-plan" type="button" tabindex="-1">Realization plan</button>
+              <button id="tab-rxjs" role="tab" aria-selected="false" aria-controls="pane-rxjs" type="button" tabindex="-1">RxJS candidate</button>
+            </div>
+            <button id="download" class="button export" type="button">Export RIM ↓</button>
+          </div>
+          <div class="code-shell">
+            <div id="pane-ril" role="tabpanel" aria-labelledby="tab-ril" tabindex="0"><pre><code id="ril-code"></code></pre></div>
+            <div id="pane-rim" role="tabpanel" aria-labelledby="tab-rim" tabindex="0" hidden><pre><code id="rim-code"></code></pre></div>
+            <div id="pane-plan" role="tabpanel" aria-labelledby="tab-plan" tabindex="0" hidden><pre><code id="plan-code"></code></pre></div>
+            <div id="pane-rxjs" role="tabpanel" aria-labelledby="tab-rxjs" tabindex="0" hidden><pre><code id="rxjs-code"></code></pre></div>
+          </div>
+          <p id="representation-note" class="hint"></p>
+        </section>
+        <section class="panel verification" aria-labelledby="verify-title">
+          <div class="panel-heading"><div><h2 id="verify-title">Independent verification</h2><p>Compare the reference prediction with real RxJS observations.</p></div></div>
+          <div class="verdict" id="verdict" role="status" aria-live="polite"><span class="status-dot"></span><strong>Awaiting connection</strong></div>
+          <div class="evidence-grid">
+            <div class="evidence-side expected"><div class="evidence-head"><h3>Predicted</h3><span>Reference model</span></div><div id="expected-values" class="value-row"></div><div class="evidence-metrics" id="expected-metrics"></div></div>
+            <div class="evidence-side observed"><div class="evidence-head"><h3>Observed</h3><span>Native RxJS</span></div><div id="observed-values" class="value-row"><span class="empty">Not connected</span></div><div class="evidence-metrics" id="observed-metrics"></div></div>
+          </div>
+          <details class="traces" open>
+            <summary>Ordered evidence trace <span id="trace-count"></span></summary>
+            <div class="trace-scroll"><table><thead><tr><th scope="col">#</th><th scope="col">Expected event</th><th scope="col">Observed event</th><th scope="col">Match</th></tr></thead><tbody id="trace-body"></tbody></table></div>
+          </details>
+        </section>
+      </div>
+    </div>
+    <footer><span>Hans Schenker · OpenAI ChatGPT — research collaboration</span><span>Bounded behavioral evidence, not a universal proof.</span><a id="guide-link" href="../">Study guide ↗</a></footer>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

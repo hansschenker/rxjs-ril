@@ -1,10 +1,13 @@
 // System under test: construct/realize through the actual RIL public API.
 // This module knows nothing about the prediction algorithm.
-import assert from 'node:assert/strict';
 import { Subscriber } from 'rxjs';
 import { source, value, lifetime, workflow, constructRim, loadRim, describeRealization, realize } from '../dist/src/index.js';
 
-export const buildObservedWorkflow = (scenario, mode = 'authored', clock = () => 0) => {
+// Tests keep the original runtime construction path. The browser supplies a
+// bounded statically typed tuple composer to preserve the authored witness.
+const constructDefault = (first, nodes) => constructRim(workflow('Verification', first, ...nodes));
+
+export const buildObservedWorkflow = (scenario, mode = 'authored', clock = () => 0, compose = constructDefault) => {
   const { inputs, stages, sourceErrorAt = null, cancelAfter = null } = scenario;
   const events = [];
   const frames = [];
@@ -41,13 +44,13 @@ export const buildObservedWorkflow = (scenario, mode = 'authored', clock = () =>
     });
   });
 
-  const authored = constructRim(workflow('Verification', source.array('xs', array), ...nodes));
+  const authored = compose(source.array('xs', array), nodes);
   const rim = mode === 'imported'
     ? loadRim(JSON.parse(JSON.stringify(authored.model)), [...authored.bindings].reverse())
     : authored;
-  describeRealization(rim);
+  const plan = describeRealization(rim);
   const stream = realize(rim);
-  assert.deepEqual(events, [], 'construction/inspection/realization did not read elements or call projections');
+  if (events.length !== 0) throw new Error('Construction/inspection/realization read elements or called projections.');
 
   const connect = () => {
     const start = events.length;
@@ -74,12 +77,13 @@ export const buildObservedWorkflow = (scenario, mode = 'authored', clock = () =>
     });
     const connection = stream.subscribe(subscriber);
     // Do not throw assertions inside RxJS notification handlers.
-    assert.ok(observedErrors.every(error => [...errors.values()].includes(error)), 'original error identity preserved');
+    if (!observedErrors.every(error => [...errors.values()].includes(error)))
+      throw new Error('Observation failed to preserve expected error identity.', { cause: observedErrors[0] });
     return {
       evidence: { events: events.slice(start), enteredSource: lengthReads > lengthBeforeConnect, closed: connection.closed },
       frames: frames.slice(start)
     };
   };
 
-  return { connect, observedEvents: () => events.slice() };
+  return { rim, plan, connect, observedEvents: () => events.slice() };
 };

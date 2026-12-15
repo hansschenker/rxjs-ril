@@ -16,3 +16,23 @@ jobs:
       - run: npm install --ignore-scripts
       - run: npm run check
       - run: node dist/examples/double-numbers.js
+      - name: Prepare Chromium for real-browser tests
+        shell: bash
+        run: |
+          for browser in google-chrome chromium chromium-browser; do
+            if command -v "$browser" >/dev/null && "$browser" --version; then
+              echo "CHROME_PATH=$(command -v "$browser")" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          npx playwright-core install --with-deps chromium
+      - run: npm run test:playground
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ril-playground-offline
+          path: dist/ril-playground.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ril-guide-and-playground
+          path: dist/site/
+          include-hidden-files: true

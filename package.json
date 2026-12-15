@@ -1,6 +1,6 @@
 {
   "name": "rxjs-ril",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,11 +13,21 @@
     "check": "npm run typecheck && npm test",
     "example": "npm run build && node dist/examples/double-numbers.js",
     "example:realize": "npm run build && node dist/examples/realize-double-numbers.js",
-    "verify": "npm run build && node --test tests/verification.test.mjs"
+    "verify": "npm run build && node --test tests/verification.test.mjs",
+    "playground": "npm run build && vite --config playground/vite.config.mjs",
+    "typecheck:playground": "tsc -p playground/tsconfig.json",
+    "build:playground": "npm run build && npm run typecheck:playground && vite build --config playground/vite.config.mjs",
+    "build:guide": "vitepress build guide",
+    "build:site": "npm run build:playground && npm run build:guide && node scripts/assemble-site.mjs",
+    "test:playground": "npm run build:site && node scripts/standalone-playground.mjs && node --test tests/playground.browser.mjs",
+    "build:artifact": "npm run build:playground && node scripts/standalone-playground.mjs"
   },
   "devDependencies": {
     "fast-check": "3.23.2",
-    "typescript": "5.8.3"
+    "playwright-core": "1.62.1",
+    "typescript": "5.8.3",
+    "vite": "6.4.6",
+    "vitepress": "1.6.4"
   },
   "dependencies": {
     "rxjs": "7.8.2",

@@ -2,7 +2,7 @@
 
 **Architecture decision accepted 7 December 2026 · Design revision 0.2 · RxJS 7.8.2**
 
-**15 December 2026 checkpoint: RIL-01 through RIL-05 implemented and locally verified. Next: RIL-06.**
+**15 December 2026 checkpoint: RIL-01 through RIL-06 implemented. Initial slice local checks and Playground production build/DOM smoke passed; real-browser CI acceptance is tracked separately.**
 
 RIL is a TypeScript Embedded Domain-Specific Language (eDSL). RIM is its inspectable semantic representation. Take TypeScript's existing language infrastructure as our foundation. Concentrate on the RxJS-related features: typed reactive vocabulary, legal composition, model construction, policy realization and behavior verification.
 
@@ -33,7 +33,7 @@ TypeScript type-checks and emits the source. Evaluating the JavaScript construct
 | RIL-03 | Construct RIM | Inspectable versioned model and runtime validation | Implemented; local checks passed |
 | RIL-04 | Realize the description | Reuse existing policy adapters; RxJS 7.8.2 | Implemented; local checks passed |
 | RIL-05 | Verify the vertical slice | Independent type, model, notification and lifetime tests | Implemented; local checks passed |
-| **RIL-06** | Make construction visible | Interactive RIL Playground and VitePress guide | **Next** |
+| RIL-06 | Make construction visible | Interactive RIL Playground and VitePress guide | Implemented; local build/DOM smoke passed; browser CI gate |
 
 Each milestone has an acceptance gate. Testing starts with RIL-01; RIL-05 is integrated acceptance. Extend the language only after the initial slice is verified.
 
@@ -107,9 +107,9 @@ Implemented; see [RIL-05 architecture and evidence](docs/RIL-05.md). Applied the
 
 ## 7. RIL-06 — RIL Playground
 
-Build a framework-free Vite/VitePress presentation around a structured expression builder using the supported constructors. Show TypeScript expressions, RIM records, candidate RxJS expression, diagnostics, export and actual results after explicit Connect. Provide Disconnect where meaningful. Do not evaluate arbitrary user-supplied code.
+Implemented a framework-free Vite/TypeScript Playground and VitePress study guide around a structured expression builder using the supported constructors. See [RIL-06](docs/RIL-06.md). Show TypeScript expressions, RIM records, candidate RxJS expression, diagnostics, export and actual results after explicit Connect. Provide Disconnect where meaningful. Do not evaluate arbitrary user-supplied code.
 
-**Acceptance:** select valid constructions, change parameters, inspect validation, export the model and connect to the native description. Distinguish predicted from observed behavior. Verify production build and UI interactions before claiming a working playground.
+**Acceptance:** select valid constructions, change parameters, inspect validation, export the model and connect to the native description. Distinguish predicted from observed behavior. Verify production build and UI interactions before claiming a working playground. **Delivered:** bounded typed tuple dispatch, authored/imported paths, exact RIM export and independent predicted/observed ordered evidence, assembled static guide/app and offline HTML, seven Chromium browser checks integrated in CI.
 
 ## 8. Shared reference expression
 
@@ -136,6 +136,6 @@ The binding-name arguments make portable RIM inspectable. Native realization: fr
 
 No standalone language compiler, tokenizer or parser. No LLM interpretation, BDD translation, comprehensive Knowledge Graph reasoning, optimization or arbitrary graph composition in the initial slice. Business BDD remains useful for independent expectations, not as a mandatory construction step. No new RxJS runtime, implicit sharing or scheduler.
 
-After RIL-06, extend the vocabulary, grammar, model, adapters and tests together, one reactive construction at a time.
+After RIL-06 acceptance, extend the vocabulary, grammar, model, adapters and tests together, one reactive construction at a time.
 
 **Reuse the language. Define the reactive grammar. Construct the intention. Realize the computation. Verify the behavior.**

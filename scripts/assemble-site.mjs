@@ -1,0 +1,10 @@
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { browserNotices } from './third-party-notices.mjs';
+const root = new URL('../dist/site/', import.meta.url);
+await rm(root, { recursive: true, force: true });
+await mkdir(root, { recursive: true });
+await cp(new URL('../guide/.vitepress/dist/', import.meta.url), root, { recursive: true });
+await cp(new URL('../dist/playground/', import.meta.url), new URL('playground/', root), { recursive: true });
+await writeFile(new URL('.nojekyll', root), '');
+await writeFile(new URL('playground/THIRD_PARTY_NOTICES.txt', root), await browserNotices());
+console.log('Static guide and Playground assembled at dist/site/');

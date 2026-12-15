@@ -30,3 +30,7 @@ The pinned [Topology and Policy compiler](https://github.com/hansschenker/rxjs-t
 ## RIL-05 behavioral verification
 
 The independent reference uses the named map/take rules at the pinned Formal Way revision and reuses two byte-matched generated trace snapshots ([blob evidence](docs/RIL-05.md)). They are external regression witnesses. The finite reference and separate observation harness belong to RIL's test suite, not to the canonical Formal Way runtime. This milestone adds only test dependencies: fast-check 3.23.2 with pure-rand 6.1.0 pinned for reproducibility.
+
+## RIL-06 Playground
+
+The Playground reuses the pinned native adapter and RIL-05 predictor/observer without changing the canonical RIM. The new browser tooling is Vite 6.4.6, VitePress 1.6.4 and playwright-core 1.62.1, with a browser-compatible observation bridge and bounded typed tuple composition. The offline HTML is generated from the production app bundle; see [RIL-06](docs/RIL-06.md).
