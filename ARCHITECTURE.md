@@ -25,7 +25,7 @@ The catalogue contains 11 families and 55 strategies, but only the three initial
 | Realization | Validate models, resolve operands, map recipes to native constructions | rxjs-topology-policy |
 | Knowledge | Canonical vocabulary and candidate evidence | rxjs-vocabulary / rxjs-semantic-topology |
 | Execution | Connect the Observable description | RxJS 7.8.2 |
-| Verification | Scoped formal contracts and independent observations | rxjs-formal-way / rxjs-construction-engine |
+| Verification | Scoped formal contracts and independent observations | rxjs-formal-way / RIL test verification / rxjs-construction-engine |
 
 ## Construction is not execution
 
@@ -54,10 +54,10 @@ The first workflow combines a 0 → 1 source and two 1 → 1 transformations. Ex
 
 Topology and Policy already has legal construction cases and an adapter compiler. RIL-04 reuses its pinned dynamic API through a checked bridge. Adapter kind and case IDs are validated; the authored type is inherited only from the checked RIL chain, while imported output remains unknown. Describe the plan without executable values and compile only against the validated binding environment. RIM v0.1 covers the four concurrency cases; RIL-03 implements a separate RIM v0.2 linear-workflow profile. General graph and higher-order integration are not yet implemented.
 
-Formal Way supplies scoped execution models and composition guidance, not a replacement runtime. Independent expectations and observed notifications, subscription lifetime, callback order and teardown provide behavioral evidence.
+Formal Way supplies scoped execution models and composition guidance, not a replacement runtime. RIL-05 implements a test-only independently specified finite reference trace, an observation harness and integrated property/virtual-time checks. Pinned Formal Way generated witnesses cross-check reference and native execution. Independent expectations and ordered observed notifications, callback order and array-access/closed evidence establish bounded behavioral conformance; the full Formal Way kernel is not integrated. See [RIL-05](docs/RIL-05.md).
 
 ## Scope
 
 The Embedded DSL is the sole direction. No separate textual syntax, tokenizer, parser, independent compiler, arbitrary user code evaluation or new RxJS runtime is planned. Business interpretation is independent of the deterministic construction path.
 
-RIL-01 implements three local typed constructors and operand checks. RIL-02 implements statically checked linear composition, ordered intention records and separate bindings. RIL-03 implements versioned portable RIM construction, import validation and binding resolution for the linear profile. RIL-04 implements lazy native RxJS realization for the linear profile. Integrated independent verification and the playground remain to be implemented. The Construction Engine is the current objective; an autonomous RxJS Agent is a future objective.
+RIL-01 implements three local typed constructors and operand checks. RIL-02 implements statically checked linear composition, ordered intention records and separate bindings. RIL-03 implements versioned portable RIM construction, import validation and binding resolution for the linear profile. RIL-04 implements lazy native RxJS realization for the linear profile. RIL-05 independently verifies the initial slice; the playground remains to be implemented. The Construction Engine is the current objective; an autonomous RxJS Agent is a future objective.
