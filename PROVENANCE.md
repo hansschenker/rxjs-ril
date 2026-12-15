@@ -13,7 +13,7 @@ The initial design builds on the following repositories and snapshots, rather th
 | [rxjs-formal-way](https://github.com/hansschenker/rxjs-formal-way/tree/9034dadb805bf0a6e45801e05f2d83cf7290eca3) | 9034dad | Formal behavior, ownership and verification |
 | [rxjs-construction-engine (formerly rxjs-agent)](https://github.com/hansschenker/rxjs-construction-engine/tree/06e27df49e2c6c7dbfb887f2956c516eb2151e2b) | 06e27df | Integrated research roadmap |
 
-The branch-head revisions were retrieved on 7 December 2026. Formal Way's documented acceptance counts refer to its earlier recorded checkpoints, not fresh execution in RIL. These references are architectural provenance; they are not installed dependencies.
+The branch-head revisions were retrieved on 7 December 2026. Formal Way's documented acceptance counts refer to its earlier recorded checkpoints, not fresh execution in RIL. These references are architectural provenance unless explicitly adopted as a pinned dependency. RIL-04 installs the pinned Topology and Policy package listed above.
 
 ## RIL-01 registry reuse
 
@@ -22,3 +22,7 @@ The literal identifiers in `src/vocabulary.ts` match all four arrays of the Cons
 ## RIL-03 model contract
 
 The canonical [RIM v0.2.0 linear-workflow profile](https://github.com/hansschenker/rxjs-rim/tree/70bef22a2fbfa2f6aba8565669f21e73be13f461) was established on 9 December 2026. RIL's `spec/linear-workflow.schema.json` and `examples/double-numbers.rim.json` are exact byte-for-byte snapshots of its schema and reference example. Their Git blob IDs are recorded in [RIL-03 evidence](docs/RIL-03.md). The older c510892 concurrency reference remains independently versioned and unchanged. The RIL semantic validator supplements the structural schema; it does not claim to validate arbitrary runtime value types.
+
+## RIL-04 realization contract
+
+The pinned [Topology and Policy compiler](https://github.com/hansschenker/rxjs-topology-policy/tree/ee19e524babefb0451f79b04ab3c65cea3c84c42) v0.6.0 and RxJS 7.8.2 are the only realization dependencies. `package.json` pins the repository commit and native RxJS version. Local checks used the exact runtime and declaration files materialized at the pinned revision; see [RIL-04](docs/RIL-04.md) for blob evidence and the Git-install verification limitation. No second compiler or new vocabulary was created.

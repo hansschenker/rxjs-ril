@@ -1,3 +1,4 @@
+import { isAuthoredNode } from "./constructors.js";
 import type { ArrayIntention, ArraySource, Projection, ProjectionBinding, ProjectionIntention, ArrayBinding, Take, TakeIntention } from "./constructors.js";
 
 // `never` in the input position is a safe existential bound for function nodes.
@@ -22,6 +23,11 @@ type Output<T, Steps extends readonly Transformation[]> =
     ? Output<Next<T, Head>, Tail>
     : T;
 
+declare const workflowOutput: unique symbol;
+const authoredWorkflows = new WeakSet<object>();
+export const isAuthoredWorkflow = (value: unknown): boolean =>
+  typeof value === "object" && value !== null && authoredWorkflows.has(value);
+
 export type Workflow<T> = Readonly<{
   kind: "linear-workflow";
   name: string;
@@ -29,7 +35,7 @@ export type Workflow<T> = Readonly<{
   intentions: readonly [ArrayIntention, ...(ProjectionIntention | TakeIntention)[]];
   bindings: readonly (ArrayBinding<unknown> | ProjectionBinding<never, unknown>)[];
   // Compile-time witness only. No values are stored or produced by this field.
-  _outputType?: T;
+  readonly [workflowOutput]: T;
 }>;
 export type WorkflowOutput<W extends Workflow<unknown>> = W extends Workflow<infer T> ? T : never;
 
@@ -45,11 +51,19 @@ export const workflow = <S extends ArraySource<unknown>, const Steps extends rea
   if (steps.some(step => step?.intention?.kind !== "projection" && step?.intention?.kind !== "take-prefix"))
     throw new TypeError("Only projections and prefix limits may follow the source.");
 
+  if (!isAuthoredNode(first) || steps.some(step => !isAuthoredNode(step)))
+    throw new TypeError("Typed workflow requires constructor-produced nodes.");
+
   const intentions: Workflow<unknown>["intentions"] = Object.freeze([
     first.intention, ...steps.map(step => step.intention)
   ]);
   const bindings: Workflow<unknown>["bindings"] = Object.freeze([
     ...first.bindings, ...steps.flatMap(step => [...step.bindings])
   ]);
-  return Object.freeze({ kind: "linear-workflow", name, topology: "0 → 1", intentions, bindings });
+  // The static Legal chain above establishes the output witness. The brand is
+  // compile-time only; local identity prevents a cloned/forged record from
+  // crossing the typed authoring boundary at runtime.
+  const result = Object.freeze({ kind: "linear-workflow", name, topology: "0 → 1", intentions, bindings });
+  authoredWorkflows.add(result);
+  return result as Workflow<Output<SourceValue<S>, Steps>>;
 };

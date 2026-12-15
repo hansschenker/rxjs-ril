@@ -20,12 +20,13 @@ export type RimModel = Readonly<{
 export type RuntimeBinding = ArrayBinding<unknown> | ProjectionBinding<never, unknown>;
 export type BindingEnvironment = readonly RuntimeBinding[];
 export type ImportedRim = Readonly<{ origin: "imported"; model: RimModel; bindings: BindingEnvironment }>;
+declare const rimOutput: unique symbol;
 export type AuthoredRim<T> = Readonly<{
   origin: "typed-workflow";
   model: RimModel;
   bindings: BindingEnvironment;
   // Compile-time witness inherited from the authored workflow, never serialized.
-  _outputType?: T;
+  readonly [rimOutput]: T;
 }>;
 export type RimOutput<R extends AuthoredRim<unknown>> = R extends AuthoredRim<infer T> ? T : never;
 

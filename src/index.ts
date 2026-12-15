@@ -1,6 +1,10 @@
 export * from "./vocabulary.js";
-export * from "./constructors.js";
-export * from "./grammar.js";
+export { source, value, lifetime } from "./constructors.js";
+export type { BindingRef, ArrayIntention, ProjectionIntention, TakeIntention, Intention, ArrayBinding, ProjectionBinding, ArraySource, Projection, Take } from "./constructors.js";
+export { workflow } from "./grammar.js";
+export type { Transformation, Workflow, WorkflowOutput } from "./grammar.js";
 export { rimVersion } from "./model.js";
 export type { RimModel, RimNode, BindingDeclaration, BindingKind, RuntimeBinding, BindingEnvironment, AuthoredRim, ImportedRim, RimOutput } from "./model.js";
 export { parseRim, loadRim, constructRim } from "./validate.js";
+export { describeRealization, realize, policyCompilerSource } from "./realize.js";
+export type { RealizationPlan, RealizationStage } from "./realize.js";

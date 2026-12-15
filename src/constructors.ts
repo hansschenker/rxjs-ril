@@ -30,6 +30,16 @@ export type Projection<T, R> = Readonly<{ intention: ProjectionIntention; bindin
 // Type preserving; the actual value type will be supplied by RIL-02 composition.
 export type Take = Readonly<{ intention: TakeIntention; bindings: readonly [] }>;
 
+// A typed constructor result has local identity. JSON-shaped records belong to
+// the RIM import boundary, not to the typed authoring path.
+const authoredNodes = new WeakSet<object>();
+const authored = <N extends object>(node: N): N => {
+  authoredNodes.add(node);
+  return node;
+};
+export const isAuthoredNode = (node: unknown): boolean =>
+  typeof node === "object" && node !== null && authoredNodes.has(node);
+
 const bindingRef = (ref: string): BindingRef => {
   if (typeof ref !== "string" || ref.length === 0 || ref.trim() !== ref)
     throw new TypeError("Binding name must be a nonempty, trimmed string.");
@@ -44,7 +54,7 @@ const array = <T>(ref: string, values: readonly T[]): ArraySource<T> => {
     boundaryPolicy: "source.adapt", parameterization: Object.freeze({ input })
   });
   const binding: ArrayBinding<T> = Object.freeze({ kind: "array", ref, value: values });
-  return Object.freeze({ intention, bindings: Object.freeze([binding] as const) });
+  return authored(Object.freeze({ intention, bindings: Object.freeze([binding] as const) }));
 };
 
 const project = <T, R>(ref: string, fn: (value: T) => R): Projection<T, R> => {
@@ -55,7 +65,7 @@ const project = <T, R>(ref: string, fn: (value: T) => R): Projection<T, R> => {
     family: "VAL", strategy: "VAL.Project", parameterization: Object.freeze({ fn: fnRef })
   });
   const binding: ProjectionBinding<T, R> = Object.freeze({ kind: "projection", ref, value: fn });
-  return Object.freeze({ intention, bindings: Object.freeze([binding] as const) });
+  return authored(Object.freeze({ intention, bindings: Object.freeze([binding] as const) }));
 };
 
 const take = (count: number): Take => {
@@ -66,7 +76,7 @@ const take = (count: number): Take => {
     family: "LIF", strategy: "LIF.Take", position: "head",
     parameterization: Object.freeze({ n: count === 0 ? 0 : count })
   });
-  return Object.freeze({ intention, bindings: Object.freeze([] as const) });
+  return authored(Object.freeze({ intention, bindings: Object.freeze([] as const) }));
 };
 
 export const source = Object.freeze({ array });
