@@ -4,7 +4,7 @@
 
 **Hans Schenker, with the help of OpenAI ChatGPT (GPT-6.2)** — 7 December 2026.
 
-**RIL-05 · version 0.2.5 · RIM v0.2.0 linear-workflow profile · RxJS 7.8.2 target**
+**RIL-06 · version 0.2.6 · RIM v0.2.0 linear-workflow profile · RxJS 7.8.2 target**
 
 > Reuse the language. Define the reactive grammar. Construct the intention. Realize the computation. Verify the behavior.
 
@@ -120,6 +120,19 @@ The test-only reference model predicts complete ordered traces independently of 
 
 See [RIL-05 architecture, acceptance criteria and evidence](docs/RIL-05.md). The initial local runs compared 12,000 generated native connections across two seeds. A deliberate wrong-quota candidate was detected, minimized and replayed. This is bounded evidence, not a general behavioral proof.
 
+## RIL-06 — Interactive Playground
+
+A framework-free Vite/TypeScript playground and a VitePress study guide make the initial verified profile interactive. Configure a bounded numeric workflow, inspect the actual RIL/RIM/realization plan and native RxJS candidate, export portable JSON, explicitly connect and compare the independent RIL-05 prediction against real observations.
+
+```sh
+npm run playground        # development app
+npm run build:site        # assembled static guide + app
+npm run build:artifact    # offline dist/ril-playground.html
+npm run test:playground   # production build + Chromium browser acceptance
+```
+
+See [RIL-06 architecture, scope and acceptance evidence](docs/RIL-06.md) and [guide](guide/index.md). For the real browser suite, provide a Chrome/Chromium executable or install playwright-core's Chromium. The project has not enabled Pages hosting as part of this milestone.
+
 ## Roadmap
 
 | Milestone | Result | State |
@@ -130,7 +143,7 @@ See [RIL-05 architecture, acceptance criteria and evidence](docs/RIL-05.md). The
 | RIL-03 | RIM Construction | Implemented; local checks passed |
 | RIL-04 | RxJS Realization | Implemented; local checks passed |
 | RIL-05 | Independent Verification | Implemented; local checks passed |
-| **RIL-06** | RIL Playground | **Next** |
+| RIL-06 | RIL Playground | Implemented; local build and DOM smoke passed; browser CI gate |
 
 See [ROADMAP.md](ROADMAP.md) for deliverables and acceptance gates.
 
@@ -170,12 +183,12 @@ See [FORMAL-WAY-INTEGRATION.md](FORMAL-WAY-INTEGRATION.md).
 ## Contributors
 
 - **Hans Schenker** — original Agent vision, RxJS First Principles, business scenarios, language direction and research decisions.
-- **OpenAI ChatGPT (GPT-6.2)** — AI-assisted architecture, typed language implementation, checked realization bridge, Formal Way integration, constraints, roadmap and independent verification implementation.
+- **OpenAI ChatGPT (GPT-6.2)** — AI-assisted architecture, typed language implementation, checked realization bridge, Formal Way integration, constraints, roadmap independent verification implementation and interactive Playground.
 
 Project-level attribution does not imply a ChatGPT GitHub account.
 
 ## Status
 
-RIL-01 through RIL-05 establish and locally verify the initial construction path: typed vocabulary, typed linear grammar, validated portable RIM with resolved bindings, native RxJS realization and independent behavioral acceptance. RIL is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. The next milestone is RIL-06 (playground). See [RIL-05 evidence](docs/RIL-05.md).
+RIL-01 through RIL-06 implement the initial construction path: typed vocabulary, typed linear grammar, validated portable RIM with resolved bindings, native RxJS realization and independent behavioral acceptance. RIL is a component of the [RxJS Construction Engine](https://github.com/hansschenker/rxjs-construction-engine), not an autonomous Agent. The interactive Playground makes that path inspectable; review the [RIL-06 evidence](docs/RIL-06.md) and the browser CI result. Future work expands the supported semantic profile in verified slices.
 
 **Vocabulary names. Grammar constructs. Semantics explains. Algebra composes. Verification validates.**
